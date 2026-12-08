@@ -1,299 +1,415 @@
-from pathlib import Path
-
-html = r'''<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090a0d">
-<title>آخرین شانس | LAST CHANCE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آخرین شانس | دوئل غرب وحشی</title>
+
 <style>
-:root{--bg:#090a0d;--panel:#15171d;--muted:#9a9eaa;--red:#b51f2b;--red2:#ef3442;--gold:#c7a56a;--line:#30333c}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#24232a 0,#101116 42%,#08090c 100%);color:#f2eee8;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}
-.app{width:min(100%,760px);margin:auto;padding:18px 14px 28px}
-header{text-align:center;padding:10px 0 16px}
-.kicker{font-size:10px;letter-spacing:4px;color:var(--gold);direction:ltr}
-h1{font-size:clamp(28px,8vw,46px);margin:7px 0 4px;letter-spacing:2px}
-.subtitle{color:var(--muted);font-size:12px}
-.panel{background:linear-gradient(145deg,rgba(30,32,39,.96),rgba(17,18,23,.96));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 15px 40px #0007}
-.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 7px}
-.field input{width:100%;background:#0b0c10;border:1px solid #363943;color:#fff;border-radius:10px;padding:12px;outline:none}
-.field input:focus{border-color:var(--gold)}
-.btn{border:0;border-radius:12px;padding:13px 16px;color:#fff;background:#343741;cursor:pointer;font-weight:bold;transition:transform .12s,filter .12s}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:linear-gradient(135deg,#a71925,#d12a37);box-shadow:0 7px 20px #9e152c44}
-.btn.gold{background:linear-gradient(135deg,#8b7047,#b99a62);color:#17130d}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.full{width:100%;margin-top:13px}
-.soundbar{display:flex;justify-content:center;align-items:center;margin:0 0 12px}
-.soundbtn{border:1px solid #4a4140;background:#17171c;color:#e8d5b3;border-radius:999px;padding:8px 14px;font-size:11px;cursor:pointer}
-.soundbtn.off{color:#aaa;border-color:#353741}
-.arena{margin-top:14px;position:relative;overflow:hidden}
-.statusline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin-bottom:14px}
-.round{color:var(--gold);font-weight:bold}
-.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.player{min-width:0;text-align:center;padding:15px 8px 13px;background:linear-gradient(180deg,#22242b,#111217);border:1px solid #353842;border-radius:14px;position:relative;transition:border-color .2s,transform .2s}
-.player.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px #c7a56a33}
-.player.loser{border-color:var(--red2);background:linear-gradient(180deg,#3b171c,#171116)}
-.avatar{width:66px;height:66px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:32px;background:radial-gradient(circle at 35% 25%,#65616a,#25232a 62%,#111);border:2px solid #77717a;box-shadow:0 7px 18px #0008}
-.player-name{font-weight:bold;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-role{font-size:10px;color:var(--muted);margin-top:5px}
-.player-state{font-size:11px;color:var(--gold);margin-top:11px;min-height:16px}
-.vs{position:absolute;z-index:2;left:50%;top:48%;transform:translate(-50%,-50%);background:#0b0c10;border:1px solid #5b4b37;color:var(--gold);border-radius:50%;width:35px;height:35px;display:grid;place-items:center;font-size:10px;direction:ltr}
-.table-scene{height:80px;margin:13px 0 5px;border-radius:50% 50% 14px 14px;background:linear-gradient(180deg,#382c25,#171519 65%,#0d0e12);border:1px solid #4a3b31;position:relative;overflow:hidden}
-.table-scene:before{content:"";position:absolute;left:12%;right:12%;top:16px;height:28px;border-radius:50%;border:1px solid #765943;box-shadow:0 0 25px #c49a5b18}
-.table-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11px;color:#b49a7b;letter-spacing:2px}
-.turnbox{text-align:center;margin:15px 0 10px}
-.turn-label{font-size:11px;color:var(--muted)}
-.turn-name{font-size:20px;font-weight:bold;margin-top:5px;color:var(--gold)}
-.instructions{font-size:11px;line-height:1.9;color:#b4b5bc;text-align:center;margin:10px 4px 0}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
-.log{margin-top:13px;padding:12px;background:#0b0c10;border:1px solid #292c34;border-radius:12px}
-.log-title{font-size:10px;color:var(--gold);margin-bottom:7px}
-.log-text{font-size:11px;color:#c3c4ca;line-height:1.8;min-height:40px}
-.hidden{display:none!important}
-.overlay{position:fixed;inset:0;z-index:10;background:#020204;display:grid;place-items:center;padding:22px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
-.overlay.show{opacity:1;pointer-events:auto}
-.reveal-card{max-width:440px;width:100%}
-.reveal-kicker{font-size:11px;letter-spacing:3px;color:#a6a6ad;direction:ltr}
-.reveal-title{font-size:clamp(28px,8vw,44px);margin:18px 0;color:#fff}
-.reveal-title.red{color:#ff3343;text-shadow:0 0 28px #e21c35}
-.reveal-desc{font-size:14px;line-height:2;color:#c7c7ce}
-.reveal-icon{font-size:54px;margin:12px}
-.overlay-actions{margin-top:24px}
-.overlay-actions .btn{min-width:170px}
-.flash{animation:flash .7s ease}
-@keyframes flash{0%{background:#020204}35%{background:#5b0712}65%{background:#160307}100%{background:#020204}}
-footer{text-align:center;color:#696c76;font-size:10px;margin-top:18px;line-height:1.8}
-@media(max-width:390px){.app{padding:12px 10px}.panel{padding:12px}.avatar{width:58px;height:58px}.player{padding:12px 5px}}
+body{
+  margin:0;
+  background:#17110e;
+  color:#ffe2b0;
+  font-family:Tahoma,Arial,sans-serif;
+  text-align:center;
+}
+.game{max-width:900px;margin:auto;padding:15px}
+h1{font-size:38px;color:#ffcf77;text-shadow:0 3px #63351e}
+.subtitle{color:#c7a47c;font-size:13px;margin-bottom:15px}
+
+.arena{
+  position:relative;
+  height:390px;
+  overflow:hidden;
+  border:3px solid #80502e;
+  border-radius:17px;
+  background:linear-gradient(#8d4932 0%,#d18b4c 48%,#62402d 49%,#281b15 100%);
+}
+.sun{
+  position:absolute;
+  top:45px;left:calc(50% - 60px);
+  width:120px;height:120px;
+  border-radius:50%;
+  background:#ffcf77;
+  box-shadow:0 0 55px #ffbd5b;
+}
+.ground{
+  position:absolute;bottom:0;width:100%;height:100px;
+  background:linear-gradient(#573727,#251812);
+  border-top:5px solid #a66a3c;
+}
+.fighters{
+  position:absolute;inset:30px 3% 70px;
+  display:flex;justify-content:space-between;
+  align-items:end;
+}
+.fighter{width:35%;position:relative;z-index:2}
+.fighter.active{filter:drop-shadow(0 0 15px #ffe08b);transform:translateY(-5px)}
+.avatar{height:190px;position:relative;width:170px;margin:auto}
+.hat{
+  position:absolute;top:5px;left:8%;
+  width:84%;height:35px;background:#342016;
+  border-radius:50%;border-bottom:7px solid #a56a35;
+  z-index:3;
+}
+.hat:before{
+  content:"";position:absolute;left:20%;top:-12px;
+  width:60%;height:30px;background:#51301d;
+  border-radius:50% 50% 5px 5px;
+}
+.face{
+  position:absolute;top:38px;left:25%;
+  width:50%;height:67px;background:#d99a68;
+  border-radius:40%;border:3px solid #633b27;z-index:2;
+}
+.eye{
+  position:absolute;top:26px;width:6px;height:6px;
+  border-radius:50%;background:#21150f;
+}
+.eye:first-child{left:25%}
+.eye:nth-child(2){right:25%}
+.moustache{
+  position:absolute;top:43px;left:25%;
+  width:50%;height:12px;background:#392018;
+  border-radius:50%;
+}
+.neck{
+  position:absolute;top:100px;left:42%;
+  width:16%;height:22px;background:#b9784d;
+}
+.body{
+  position:absolute;bottom:0;left:14%;
+  width:72%;height:95px;background:#7c3427;
+  border:4px solid #45251b;border-radius:28px 28px 8px 8px;
+}
+.body:after{
+  content:"";position:absolute;left:45%;
+  height:100%;border-left:4px solid #d5a35b;
+}
+.badge-star{position:absolute;right:10px;top:10px;color:#f5c45e}
+.belt{
+  position:absolute;bottom:15px;right:0;
+  width:50px;height:12px;background:#342019;
+  transform:rotate(-18deg);border:2px solid #b47b42;
+}
+.name{
+  display:inline-block;margin-top:5px;padding:8px 14px;
+  background:#241812;border:1px solid #b77c40;
+  border-radius:20px;font-weight:bold;
+}
+.score{font-size:12px;margin-top:5px;color:#f5c77d}
+
+.center{
+  position:absolute;z-index:4;
+  left:50%;top:48%;transform:translate(-50%,-50%);
+  width:180px;
+}
+.gun{
+  width:150px;height:100px;margin:auto;
+  position:relative;filter:drop-shadow(0 8px 5px #1a100c);
+  transition:transform .8s;
+}
+.gun.spin{transform:rotate(360deg)}
+.grip{
+  position:absolute;width:34px;height:53px;
+  left:52px;top:43px;background:linear-gradient(90deg,#4c281b,#a66a36,#4c281b);
+  border:4px solid #2a1a14;border-radius:8px 8px 14px 14px;
+  transform:rotate(18deg);
+}
+.frame{
+  position:absolute;left:23px;top:25px;
+  width:93px;height:35px;
+  background:linear-gradient(#c5a16b,#6e5238);
+  border:4px solid #33251b;border-radius:9px;
+}
+.barrel{
+  position:absolute;left:0;top:31px;
+  width:48px;height:21px;
+  background:linear-gradient(#b8a078,#66513b);
+  border:4px solid #33251b;border-radius:5px;
+}
+.cylinder{
+  position:absolute;left:55px;top:22px;
+  width:39px;height:39px;border-radius:50%;
+  background:#8c7655;border:5px solid #34271c;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3px;padding:5px;transition:.5s;
+}
+.cylinder i{border-radius:50%;background:#30251d;border:1px solid #c4a06b}
+.stage{font-size:12px;color:#ffe2a4;margin-top:5px}
+
+button{
+  padding:13px 17px;border:0;border-radius:10px;
+  font-weight:bold;cursor:pointer;font-size:14px;
+}
+.primary{
+  background:linear-gradient(#e9b65a,#a96b2f);
+  color:#28180e;box-shadow:0 4px #59351d;
+}
+.secondary{background:#38271e;color:#f4d5a0;border:1px solid #805632}
+button:disabled{opacity:.4;cursor:not-allowed}
+.controls{display:flex;gap:10px;margin:15px 0}
+.controls button{flex:1}
+.status{
+  background:#2b211b;border:1px solid #65452d;
+  border-radius:12px;padding:15px;line-height:2;
+}
+.status strong{color:#ffd27c}
+.settings{
+  display:none;margin-top:12px;padding:15px;
+  background:#2b211b;border:1px solid #65452d;border-radius:12px;
+}
+.settings.show{display:block}
+.settings input{
+  width:100%;padding:10px;margin:6px 0 12px;
+  background:#17110e;color:white;border:1px solid #765333;
+  border-radius:8px;
+}
+.overlay{
+  display:none;position:absolute;inset:0;z-index:10;
+  background:#090706ed;align-items:center;
+  justify-content:center;text-align:center;padding:20px;
+}
+.overlay.show{display:flex}
+.result{font-size:35px;color:#ffcf77;font-weight:bold}
+.result small{display:block;font-size:16px;margin:15px}
+.bottom{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.small{background:#33251d;color:#d9bd94;border:1px solid #62452d}
+@media(max-width:520px){
+  .arena{height:350px}
+  .avatar{width:115px;height:165px}
+  .center{width:145px;top:48%}
+  .gun{transform:scale(.82)}
+  .gun.spin{transform:scale(.82) rotate(360deg)}
+  .fighters{inset:25px 1% 70px}
+}
 </style>
 </head>
+
 <body>
-<main class="app">
-<header>
-  <div class="kicker">A NOIR CHANCE GAME</div>
-  <h1>آخرین شانس</h1>
-  <div class="subtitle">یک رقابت دو نفره؛ سکوت، انتظار و یک انتخاب سرنوشت‌ساز</div>
-</header>
+<div class="game">
 
-<div class="soundbar"><button class="soundbtn" id="soundBtn" type="button" aria-pressed="true">🔊 افکت صوتی: روشن</button></div>
+<h1>آخرین شانس</h1>
+<div class="subtitle">دوئل در غروب شهر خاموش</div>
 
-<section class="panel" id="setup">
-  <div class="setup-grid">
-    <div class="field"><label for="name1">نام بازیکن اول</label><input id="name1" maxlength="16" value="امیر"></div>
-    <div class="field"><label for="name2">نام بازیکن دوم</label><input id="name2" maxlength="16" value="حریف"></div>
-  </div>
-  <button class="btn primary full" id="startBtn">شروع رقابت</button>
-  <p class="instructions">این بازی یک دوئل شانسی کاملاً خیالی است؛ نتیجه با یک رویداد تصادفی نمایشی مشخص می‌شود و هیچ سازوکار واقعی سلاحی شبیه‌سازی نمی‌شود.</p>
-</section>
+<section class="arena">
 
-<section class="panel arena hidden" id="game">
-  <div class="statusline"><span id="matchStatus">رقابت آغاز شده</span><span class="round" id="roundText">دور ۱</span></div>
-  <div class="players">
-    <div class="player active" id="player0">
-      <div class="avatar" id="avatar0">♠</div>
-      <div class="player-name" id="display0">امیر</div>
-      <div class="player-role">بازیکن اول</div>
-      <div class="player-state" id="state0">آماده</div>
+<div class="sun"></div>
+<div class="ground"></div>
+
+<div class="fighters">
+
+<div class="fighter" id="fighter0">
+  <div class="avatar">
+    <div class="hat"></div>
+    <div class="face">
+      <i class="eye"></i><i class="eye"></i>
+      <i class="moustache"></i>
     </div>
-    <div class="player" id="player1">
-      <div class="avatar" id="avatar1">♦</div>
-      <div class="player-name" id="display1">حریف</div>
-      <div class="player-role">بازیکن دوم</div>
-      <div class="player-state" id="state1">منتظر</div>
-    </div>
-    <div class="vs">VS</div>
+    <div class="neck"></div>
+    <div class="body"><i class="badge-star">★</i></div>
+    <i class="belt"></i>
   </div>
-  <div class="table-scene"><div class="table-mark">LAST CHANCE</div></div>
-  <div class="turnbox">
-    <div class="turn-label">نوبت انتخاب</div>
-    <div class="turn-name" id="turnName">امیر</div>
-  </div>
-  <div class="actions">
-    <button class="btn gold" id="riskBtn">پذیرش شانس</button>
-    <button class="btn" id="passBtn">واگذاری نوبت</button>
-  </div>
-  <p class="instructions" id="hint">برای ادامه، بازیکن فعال باید انتخاب کند. هر دور، شانس به شکل تصادفی نتیجه را مشخص می‌کند.</p>
-  <div class="log">
-    <div class="log-title">گزارش رقابت</div>
-    <div class="log-text" id="logText">دو بازیکن روبه‌روی هم قرار گرفته‌اند. چه کسی زودتر عقب‌نشینی می‌کند؟</div>
-  </div>
-</section>
-<footer>نسخه ۱.۱ · بازی دوبعدی · فقط افکت صوتی، بدون گفتار و موسیقی</footer>
-</main>
+  <div class="name" id="name0">جک هفت‌تیرکش</div>
+  <div class="score" id="score0">امتیاز: ۰</div>
+</div>
 
-<div class="overlay" id="overlay" aria-live="polite">
-  <div class="reveal-card">
-    <div class="reveal-kicker">THE MOMENT OF TRUTH</div>
-    <div class="reveal-icon" id="revealIcon">✦</div>
-    <div class="reveal-title" id="revealTitle">نتیجه مشخص شد</div>
-    <div class="reveal-desc" id="revealDesc"></div>
-    <div class="overlay-actions"><button class="btn primary" id="nextBtn">دور بعدی</button></div>
+<div class="fighter" id="fighter1">
+  <div class="avatar">
+    <div class="hat" style="background:#202b31;border-color:#72909a"></div>
+    <div class="face" style="background:#b97852">
+      <i class="eye"></i><i class="eye"></i>
+      <i class="moustache"></i>
+    </div>
+    <div class="neck"></div>
+    <div class="body" style="background:#344a50">
+      <i class="badge-star">★</i>
+    </div>
+    <i class="belt"></i>
+  </div>
+  <div class="name" id="name1">بیلی سایه</div>
+  <div class="score" id="score1">امتیاز: ۰</div>
+</div>
+
+</div>
+
+<div class="center">
+  <div class="gun" id="gun">
+    <div class="barrel"></div>
+    <div class="frame"></div>
+    <div class="grip"></div>
+    <div class="cylinder" id="cylinder">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <div class="stage">شش خانه‌ی شانس</div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div>
+    <div class="result" id="resultText">پایان دوئل</div>
+    <button class="primary" onclick="newRound()">شروع دور بعد</button>
   </div>
 </div>
 
+</section>
+
+<div class="controls">
+  <button class="primary" id="tryBtn" onclick="takeTurn()">🎲 امتحان شانس</button>
+  <button class="secondary" onclick="newRound()">↻ دور تازه</button>
+</div>
+
+<div class="status" id="status">
+  نوبت <strong id="turnName">جک هفت‌تیرکش</strong> است. آماده‌ای؟
+</div>
+
+<div class="bottom">
+  <button class="small" onclick="toggleSettings()">⚙ تنظیمات</button>
+  <button class="small" id="soundBtn" onclick="toggleSound()">🔊 صدا: روشن</button>
+</div>
+
+<div class="settings" id="settings">
+  <label>نام بازیکن اول</label>
+  <input id="edit0" value="جک هفت‌تیرکش" maxlength="18">
+  <label>نام بازیکن دوم</label>
+  <input id="edit1" value="بیلی سایه" maxlength="18">
+  <button class="primary" onclick="saveNames()">ذخیره نام‌ها</button>
+</div>
+
+</div>
+
 <script>
-(() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const state = {names:["امیر","حریف"], turn:0, round:1, scores:[0,0], ended:false, busy:false};
-  const symbols=["♠","♦","♣","♥"];
+let names=['جک هفت‌تیرکش','بیلی سایه'];
+let scores=[0,0];
+let turn=0;
+let shots=0;
+let danger=0;
+let ended=false;
+let sound=true;
+let audio=null;
 
-  // افکت‌ها با Web Audio ساخته می‌شوند؛ هیچ فایل یا صدای گفتاری/موسیقی وجود ندارد.
-  let audioCtx = null;
-  let soundOn = true;
-  function unlockAudio(){
-    if(!soundOn) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if(!AC) return;
-    if(!audioCtx) audioCtx = new AC();
-    if(audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
-  }
-  function tone(freq, duration, type="sine", volume=.045, delay=0, endFreq=null){
-    if(!soundOn) return;
-    unlockAudio();
-    if(!audioCtx) return;
-    const t=audioCtx.currentTime+delay;
-    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-    osc.type=type;
-    osc.frequency.setValueAtTime(Math.max(1,freq),t);
-    if(endFreq!==null) osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),t+duration);
-    gain.gain.setValueAtTime(.0001,t);
-    gain.gain.exponentialRampToValueAtTime(volume,t+.012);
-    gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    osc.connect(gain);gain.connect(audioCtx.destination);
-    osc.start(t);osc.stop(t+duration+.03);
-  }
-  function noise(duration=.16, volume=.035, delay=0, cutoff=1200){
-    if(!soundOn) return;
-    unlockAudio();
-    if(!audioCtx) return;
-    const t=audioCtx.currentTime+delay;
-    const count=Math.max(1,Math.floor(audioCtx.sampleRate*duration));
-    const buffer=audioCtx.createBuffer(1,count,audioCtx.sampleRate);
-    const data=buffer.getChannelData(0);
-    for(let i=0;i<count;i++) data[i]=(Math.random()*2-1)*(1-i/count);
-    const src=audioCtx.createBufferSource(), filter=audioCtx.createBiquadFilter(), gain=audioCtx.createGain();
-    src.buffer=buffer;filter.type="lowpass";filter.frequency.value=cutoff;
-    gain.gain.setValueAtTime(volume,t);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
-    src.start(t);src.stop(t+duration);
-  }
-  const sfx = {
-    click(){tone(520,.045,"square",.018);},
-    start(){tone(330,.12,"triangle",.04);tone(495,.18,"triangle",.035,.13);},
-    pass(){tone(260,.11,"sine",.035);tone(190,.16,"sine",.025,.1);},
-    suspense(){
-      for(let i=0;i<4;i++){
-        tone(72,.12,"sine",.075,i*.29,55);
-        tone(58,.10,"sine",.055,i*.29+.12,48);
-      }
-    },
-    reveal(){noise(.32,.09,0,850);tone(95,.42,"sawtooth",.07,.02,42);tone(660,.09,"triangle",.025,.34,220);},
-    win(){tone(440,.13,"triangle",.04);tone(660,.18,"triangle",.045,.13);tone(880,.24,"triangle",.04,.28);},
-    lose(){tone(180,.28,"sawtooth",.045,0,95);tone(72,.38,"sine",.06,.12,42);}
-  };
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 
-  const cleanName = (s, fallback) => (s || "").trim().slice(0,16) || fallback;
-  function setLog(message){ $("logText").textContent=message; }
-  function update(){
-    $("roundText").textContent="دور "+state.round;
-    $("turnName").textContent=state.names[state.turn];
-    for(let i=0;i<2;i++){
-      $("display"+i).textContent=state.names[i];
-      $("player"+i).classList.toggle("active",i===state.turn);
-      $("state"+i).textContent=i===state.turn?"نوبت توست":"منتظر نوبت";
-    }
-    $("matchStatus").textContent=`امتیاز: ${state.names[0]} ${state.scores[0]} - ${state.scores[1]} ${state.names[1]}`;
-    $("riskBtn").disabled=state.busy||state.ended;
-    $("passBtn").disabled=state.busy||state.ended;
+function tone(f=440,d=.12,type='sine',vol=.05){
+  if(!sound)return;
+  try{
+    audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume();
+    let o=audio.createOscillator();
+    let g=audio.createGain();
+    o.type=type;
+    o.frequency.value=f;
+    g.gain.setValueAtTime(vol,audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+    o.connect(g);
+    g.connect(audio.destination);
+    o.start();
+    o.stop(audio.currentTime+d);
+  }catch(e){}
+}
+
+function update(){
+  document.getElementById('turnName').textContent=names[turn];
+
+  for(let i=0;i<2;i++){
+    document.getElementById('fighter'+i)
+      .classList.toggle('active',turn===i&&!ended);
+
+    document.getElementById('name'+i).textContent=names[i];
+    document.getElementById('score'+i).textContent='امتیاز: '+fa(scores[i]);
   }
-  function start(){
-    unlockAudio();
-    sfx.start();
-    state.names=[cleanName($("name1").value,"بازیکن اول"),cleanName($("name2").value,"بازیکن دوم")];
-    state.turn=0;state.round=1;state.scores=[0,0];state.ended=false;state.busy=false;
-    $("setup").classList.add("hidden");$("game").classList.remove("hidden");
-    $("avatar0").textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    $("avatar1").textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    $("hint").textContent="بازیکن فعال می‌تواند شانس را بپذیرد یا نوبت را به حریف واگذار کند.";
-    setLog("رقابت شروع شد. اولین تصمیم با "+state.names[0]+" است.");
-    update();
-  }
-  function pass(){
-    if(state.busy||state.ended)return;
-    sfx.pass();
-    const old=state.turn;state.turn=1-state.turn;
-    setLog(state.names[old]+" نوبت را واگذار کرد. حالا "+state.names[state.turn]+" باید تصمیم بگیرد.");
-    update();
-  }
-  function reveal(){
-    if(state.busy||state.ended)return;
-    state.busy=true;update();
-    const chooser=state.turn;
-    $("overlay").classList.add("show");
-    $("overlay").classList.remove("flash");
-    void $("overlay").offsetWidth;
-    $("overlay").classList.add("flash");
-    $("revealIcon").textContent="✦";
-    $("revealTitle").textContent="لحظه سرنوشت";
-    $("revealTitle").classList.remove("red");
-    $("revealDesc").textContent="نتیجه در حال مشخص شدن است…";
-    $("nextBtn").disabled=true;
-    sfx.suspense();
-    window.setTimeout(()=>{
-      // نتیجه تصادفی خیالی است؛ هیچ سلاح، خشاب، نشانه‌گیری یا شلیک شبیه‌سازی نمی‌شود.
-      const loser=Math.random()<0.5?chooser:1-chooser;
-      state.scores[1-loser]++;
-      $("player"+loser).classList.add("loser");
-      $("state"+loser).textContent="بازنده این دور";
-      $("revealIcon").textContent="✕";
-      $("revealTitle").textContent=state.names[loser]+" این دور را باخت";
-      $("revealTitle").classList.add("red");
-      $("revealDesc").textContent="شانس این بار به نفع "+state.names[1-loser]+" رقم خورد. امتیاز دور به او رسید.";
-      $("nextBtn").textContent="شروع دور بعد";
-      $("nextBtn").disabled=false;
-      state.busy=false;
-      state._loser=loser;
-      sfx.reveal();
-      if(navigator.vibrate) navigator.vibrate([80,45,130]);
-      window.setTimeout(()=>{ if(loser===chooser) sfx.lose(); else sfx.win(); },260);
-      setLog("دور "+state.round+": "+state.names[loser]+" بازنده شد و یک امتیاز به "+state.names[1-loser]+" رسید.");
+}
+
+function takeTurn(){
+  if(ended)return;
+
+  const btn=document.getElementById('tryBtn');
+  btn.disabled=true;
+
+  document.getElementById('status').innerHTML=
+    'چرخش... <strong>لحظه سرنوشت‌ساز</strong>';
+
+  document.getElementById('gun').classList.add('spin');
+  tone(180,.18,'triangle',.04);
+
+  setTimeout(()=>{
+    document.getElementById('gun').classList.remove('spin');
+
+    shots++;
+
+    // نتیجه این دور از ابتدا تعیین شده و تا پایان دور ثابت می‌ماند.
+    if(shots!==danger+1){
+      tone(620,.14,'sine');
+
+      document.getElementById('status').innerHTML=
+        'این مرحله بی‌خطر بود! <strong>'+names[turn]+'</strong> باقی ماند.';
+
+      turn=1-turn;
       update();
-    },1100);
-  }
-  function nextRound(){
-    if(state.busy)return;
-    sfx.click();
-    $("overlay").classList.remove("show");
-    $("player0").classList.remove("loser");$("player1").classList.remove("loser");
-    state.round++;state.turn=1-state.turn;state.ended=false;
-    $("nextBtn").textContent="دور بعدی";
-    $("hint").textContent="نوبت به "+state.names[state.turn]+" رسیده است.";
-    update();
-  }
-  $("soundBtn").addEventListener("click",()=>{
-    soundOn=!soundOn;
-    $("soundBtn").textContent=soundOn?"🔊 افکت صوتی: روشن":"🔇 افکت صوتی: خاموش";
-    $("soundBtn").classList.toggle("off",!soundOn);
-    $("soundBtn").setAttribute("aria-pressed",String(soundOn));
-    if(soundOn){unlockAudio();sfx.click();}
-  });
-  $("startBtn").addEventListener("click",start);
-  $("riskBtn").addEventListener("click",()=>{unlockAudio();reveal();});
-  $("passBtn").addEventListener("click",pass);
-  $("nextBtn").addEventListener("click",nextRound);
-  document.addEventListener("pointerdown",e=>{
-    if(e.target.closest("button") && e.target.id!=="soundBtn" && e.target.id!=="startBtn" && e.target.id!=="riskBtn" && e.target.id!=="passBtn" && e.target.id!=="nextBtn") sfx.click();
-  });
-})();
+      btn.disabled=false;
+
+    }else{
+      ended=true;
+      scores[1-turn]++;
+
+      tone(110,.5,'sawtooth',.07);
+
+      document.getElementById('status').innerHTML='این دور تمام شد.';
+
+      document.getElementById('resultText').innerHTML=
+        names[turn]+' از دور خارج شد!'+
+        '<small>برنده: '+names[1-turn]+'</small>';
+
+      document.getElementById('overlay').classList.add('show');
+
+      update();
+      btn.disabled=true;
+    }
+  },850);
+}
+
+function newRound(){
+  shots=0;
+  danger=Math.floor(Math.random()*6);
+  turn=0;
+  ended=false;
+
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('tryBtn').disabled=false;
+
+  document.getElementById('status').innerHTML=
+    'دور تازه شروع شد. نوبت <strong>'+names[turn]+'</strong> است.';
+
+  document.getElementById('cylinder').style.transform=
+    'rotate('+Math.floor(Math.random()*360)+'deg)';
+
+  update();
+  tone(520,.12);
+}
+
+function toggleSettings(){
+  document.getElementById('settings').classList.toggle('show');
+}
+
+function saveNames(){
+  names=[
+    document.getElementById('edit0').value.trim()||'بازیکن اول',
+    document.getElementById('edit1').value.trim()||'بازیکن دوم'
+  ];
+  update();
+  document.getElementById('status').innerHTML=
+    'نام‌ها ذخیره شدند. نوبت <strong>'+names[turn]+'</strong> است.';
+}
+
+function toggleSound(){
+  sound=!sound;
+  document.getElementById('soundBtn').textContent=
+    sound?'🔊 صدا: روشن':'🔇 صدا: خاموش';
+  if(sound)tone(500,.1);
+}
+
+update();
 </script>
 </body>
-</html>'''
-
-path = Path("/mnt/data/last_chance_v1_1_sound.html")
-path.write_text(html, encoding="utf-8")
-print(f"فایل نسخه ۱.۱ ساخته شد: {path.name} — {path.stat().st_size:,} بایت")
+</html>
