@@ -1,415 +1,915 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آخرین شانس | دوئل غرب وحشی</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>GLADIATOR ARENA</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#17110e;
-  color:#ffe2b0;
-  font-family:Tahoma,Arial,sans-serif;
-  text-align:center;
-}
-.game{max-width:900px;margin:auto;padding:15px}
-h1{font-size:38px;color:#ffcf77;text-shadow:0 3px #63351e}
-.subtitle{color:#c7a47c;font-size:13px;margin-bottom:15px}
-
-.arena{
-  position:relative;
-  height:390px;
-  overflow:hidden;
-  border:3px solid #80502e;
-  border-radius:17px;
-  background:linear-gradient(#8d4932 0%,#d18b4c 48%,#62402d 49%,#281b15 100%);
-}
-.sun{
-  position:absolute;
-  top:45px;left:calc(50% - 60px);
-  width:120px;height:120px;
-  border-radius:50%;
-  background:#ffcf77;
-  box-shadow:0 0 55px #ffbd5b;
-}
-.ground{
-  position:absolute;bottom:0;width:100%;height:100px;
-  background:linear-gradient(#573727,#251812);
-  border-top:5px solid #a66a3c;
-}
-.fighters{
-  position:absolute;inset:30px 3% 70px;
-  display:flex;justify-content:space-between;
-  align-items:end;
-}
-.fighter{width:35%;position:relative;z-index:2}
-.fighter.active{filter:drop-shadow(0 0 15px #ffe08b);transform:translateY(-5px)}
-.avatar{height:190px;position:relative;width:170px;margin:auto}
-.hat{
-  position:absolute;top:5px;left:8%;
-  width:84%;height:35px;background:#342016;
-  border-radius:50%;border-bottom:7px solid #a56a35;
-  z-index:3;
-}
-.hat:before{
-  content:"";position:absolute;left:20%;top:-12px;
-  width:60%;height:30px;background:#51301d;
-  border-radius:50% 50% 5px 5px;
-}
-.face{
-  position:absolute;top:38px;left:25%;
-  width:50%;height:67px;background:#d99a68;
-  border-radius:40%;border:3px solid #633b27;z-index:2;
-}
-.eye{
-  position:absolute;top:26px;width:6px;height:6px;
-  border-radius:50%;background:#21150f;
-}
-.eye:first-child{left:25%}
-.eye:nth-child(2){right:25%}
-.moustache{
-  position:absolute;top:43px;left:25%;
-  width:50%;height:12px;background:#392018;
-  border-radius:50%;
-}
-.neck{
-  position:absolute;top:100px;left:42%;
-  width:16%;height:22px;background:#b9784d;
-}
-.body{
-  position:absolute;bottom:0;left:14%;
-  width:72%;height:95px;background:#7c3427;
-  border:4px solid #45251b;border-radius:28px 28px 8px 8px;
-}
-.body:after{
-  content:"";position:absolute;left:45%;
-  height:100%;border-left:4px solid #d5a35b;
-}
-.badge-star{position:absolute;right:10px;top:10px;color:#f5c45e}
-.belt{
-  position:absolute;bottom:15px;right:0;
-  width:50px;height:12px;background:#342019;
-  transform:rotate(-18deg);border:2px solid #b47b42;
-}
-.name{
-  display:inline-block;margin-top:5px;padding:8px 14px;
-  background:#241812;border:1px solid #b77c40;
-  border-radius:20px;font-weight:bold;
-}
-.score{font-size:12px;margin-top:5px;color:#f5c77d}
-
-.center{
-  position:absolute;z-index:4;
-  left:50%;top:48%;transform:translate(-50%,-50%);
-  width:180px;
-}
-.gun{
-  width:150px;height:100px;margin:auto;
-  position:relative;filter:drop-shadow(0 8px 5px #1a100c);
-  transition:transform .8s;
-}
-.gun.spin{transform:rotate(360deg)}
-.grip{
-  position:absolute;width:34px;height:53px;
-  left:52px;top:43px;background:linear-gradient(90deg,#4c281b,#a66a36,#4c281b);
-  border:4px solid #2a1a14;border-radius:8px 8px 14px 14px;
-  transform:rotate(18deg);
-}
-.frame{
-  position:absolute;left:23px;top:25px;
-  width:93px;height:35px;
-  background:linear-gradient(#c5a16b,#6e5238);
-  border:4px solid #33251b;border-radius:9px;
-}
-.barrel{
-  position:absolute;left:0;top:31px;
-  width:48px;height:21px;
-  background:linear-gradient(#b8a078,#66513b);
-  border:4px solid #33251b;border-radius:5px;
-}
-.cylinder{
-  position:absolute;left:55px;top:22px;
-  width:39px;height:39px;border-radius:50%;
-  background:#8c7655;border:5px solid #34271c;
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:3px;padding:5px;transition:.5s;
-}
-.cylinder i{border-radius:50%;background:#30251d;border:1px solid #c4a06b}
-.stage{font-size:12px;color:#ffe2a4;margin-top:5px}
-
-button{
-  padding:13px 17px;border:0;border-radius:10px;
-  font-weight:bold;cursor:pointer;font-size:14px;
-}
-.primary{
-  background:linear-gradient(#e9b65a,#a96b2f);
-  color:#28180e;box-shadow:0 4px #59351d;
-}
-.secondary{background:#38271e;color:#f4d5a0;border:1px solid #805632}
-button:disabled{opacity:.4;cursor:not-allowed}
-.controls{display:flex;gap:10px;margin:15px 0}
-.controls button{flex:1}
-.status{
-  background:#2b211b;border:1px solid #65452d;
-  border-radius:12px;padding:15px;line-height:2;
-}
-.status strong{color:#ffd27c}
-.settings{
-  display:none;margin-top:12px;padding:15px;
-  background:#2b211b;border:1px solid #65452d;border-radius:12px;
-}
-.settings.show{display:block}
-.settings input{
-  width:100%;padding:10px;margin:6px 0 12px;
-  background:#17110e;color:white;border:1px solid #765333;
-  border-radius:8px;
-}
-.overlay{
-  display:none;position:absolute;inset:0;z-index:10;
-  background:#090706ed;align-items:center;
-  justify-content:center;text-align:center;padding:20px;
-}
-.overlay.show{display:flex}
-.result{font-size:35px;color:#ffcf77;font-weight:bold}
-.result small{display:block;font-size:16px;margin:15px}
-.bottom{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.small{background:#33251d;color:#d9bd94;border:1px solid #62452d}
-@media(max-width:520px){
-  .arena{height:350px}
-  .avatar{width:115px;height:165px}
-  .center{width:145px;top:48%}
-  .gun{transform:scale(.82)}
-  .gun.spin{transform:scale(.82) rotate(360deg)}
-  .fighters{inset:25px 1% 70px}
-}
+body{margin:0;background:#17110d;color:#f5e5c4;font-family:Tahoma,Arial,sans-serif}
+header{text-align:center;padding:15px;background:#241910;border-bottom:2px solid #98703b}
+h1{margin:0;color:#e9bd67;font-size:27px;letter-spacing:2px}
+header small{color:#c6ae86}
+main{max-width:1100px;margin:auto;padding:10px;display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.panel{background:#2b2119;border:1px solid #76562f;border-radius:12px;padding:12px}
+h2{font-size:15px;color:#edc477;margin:0 0 10px}
+canvas{width:100%;height:auto;display:block;background:#120d09;border-radius:10px}
+.stats{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12px;margin:9px 0;color:#e8d2a7;gap:5px}
+.controls{display:flex;flex-wrap:wrap;gap:7px}
+button,select,input{font:inherit;background:#38291d;color:#fff0d0;border:1px solid #98703b;border-radius:7px;padding:9px;min-width:0}
+button{background:#815725;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.4}
+.secondary{background:#403329}
+label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#d9c49e;margin-top:7px}
+.row{display:flex;gap:8px;align-items:end}
+.row>*{flex:1;min-width:0}
+#commentary{background:#130e0a;border:1px solid #76562f;border-radius:8px;padding:10px;margin-top:9px;min-height:48px;color:#f3ce7e;font-size:12px;line-height:1.8}
+#log{font-size:11px;color:#c5b18c;height:90px;overflow:auto;line-height:1.9}
+.betGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.betCard{background:#19130f;border:1px solid #654a2c;border-radius:8px;padding:8px}
+.betCard h3{font-size:13px;color:#e9c477;margin:0}
+.betCard select,.betCard input{width:100%;padding:7px;font-size:11px}
+.small{font-size:10px;color:#b9a98b;line-height:1.8}
+#audience{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.aud{font-size:10px;text-align:center;background:#17120e;padding:5px;border-radius:5px;color:#d4bd91}
+#roster{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:180px;overflow:auto}
+.rosterItem{display:flex;align-items:center;gap:6px;background:#19130f;border-radius:6px;padding:6px;font-size:10px}
+.dot{width:13px;height:13px;border-radius:50%;border:1px solid white;display:inline-block}
+#result{font-size:12px;line-height:2;margin-top:8px}
+footer{text-align:center;font-size:10px;color:#8f8067;padding:15px}
+@media(max-width:720px){main{grid-template-columns:1fr;padding:7px}.panel{padding:9px}}
+@media(max-width:390px){.betGrid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-<div class="game">
 
-<h1>آخرین شانس</h1>
-<div class="subtitle">دوئل در غروب شهر خاموش</div>
+<header>
+<h1>GLADIATOR ARENA</h1>
+<small>امپراتور میدان · نسخه آزمایشی ۰.۱</small>
+</header>
 
-<section class="arena">
+<main>
 
-<div class="sun"></div>
-<div class="ground"></div>
+<section class="panel">
+<h2>میدان کولوسئوم</h2>
 
-<div class="fighters">
+<canvas id="arena" width="760" height="620"></canvas>
 
-<div class="fighter" id="fighter0">
-  <div class="avatar">
-    <div class="hat"></div>
-    <div class="face">
-      <i class="eye"></i><i class="eye"></i>
-      <i class="moustache"></i>
-    </div>
-    <div class="neck"></div>
-    <div class="body"><i class="badge-star">★</i></div>
-    <i class="belt"></i>
-  </div>
-  <div class="name" id="name0">جک هفت‌تیرکش</div>
-  <div class="score" id="score0">امتیاز: ۰</div>
+<div class="stats">
+<span id="roundState">آماده شروع</span>
+<span id="aliveCount">گلادیاتورها: —</span>
+<span id="timer">۰۰:۰۰</span>
 </div>
-
-<div class="fighter" id="fighter1">
-  <div class="avatar">
-    <div class="hat" style="background:#202b31;border-color:#72909a"></div>
-    <div class="face" style="background:#b97852">
-      <i class="eye"></i><i class="eye"></i>
-      <i class="moustache"></i>
-    </div>
-    <div class="neck"></div>
-    <div class="body" style="background:#344a50">
-      <i class="badge-star">★</i>
-    </div>
-    <i class="belt"></i>
-  </div>
-  <div class="name" id="name1">بیلی سایه</div>
-  <div class="score" id="score1">امتیاز: ۰</div>
-</div>
-
-</div>
-
-<div class="center">
-  <div class="gun" id="gun">
-    <div class="barrel"></div>
-    <div class="frame"></div>
-    <div class="grip"></div>
-    <div class="cylinder" id="cylinder">
-      <i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-  </div>
-  <div class="stage">شش خانه‌ی شانس</div>
-</div>
-
-<div class="overlay" id="overlay">
-  <div>
-    <div class="result" id="resultText">پایان دوئل</div>
-    <button class="primary" onclick="newRound()">شروع دور بعد</button>
-  </div>
-</div>
-
-</section>
 
 <div class="controls">
-  <button class="primary" id="tryBtn" onclick="takeTurn()">🎲 امتحان شانس</button>
-  <button class="secondary" onclick="newRound()">↻ دور تازه</button>
+<button id="startBtn">شروع مسابقه</button>
+<button id="pauseBtn" class="secondary" disabled>توقف</button>
+<button id="resetBtn" class="secondary">مسابقه جدید</button>
+<select id="speed">
+<option value="1">سرعت عادی</option>
+<option value="1.7">سریع</option>
+<option value="2.7">خیلی سریع</option>
+</select>
 </div>
 
-<div class="status" id="status">
-  نوبت <strong id="turnName">جک هفت‌تیرکش</strong> است. آماده‌ای؟
+<div id="commentary">
+گزارشگر: دروازه‌های کولوسئوم باز می‌شوند. گلادیاتورها آماده نبرد هستند!
 </div>
 
-<div class="bottom">
-  <button class="small" onclick="toggleSettings()">⚙ تنظیمات</button>
-  <button class="small" id="soundBtn" onclick="toggleSound()">🔊 صدا: روشن</button>
+<div id="log"></div>
+</section>
+
+<aside style="display:flex;flex-direction:column;gap:12px">
+
+<section class="panel">
+<h2>تنظیم مسابقه</h2>
+
+<div class="row">
+<label>تعداد گلادیاتورها
+<select id="count">
+<option>6</option>
+<option>8</option>
+<option>10</option>
+<option>12</option>
+<option>16</option>
+<option>20</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+</label>
+
+<label>نام مسابقه
+<input id="matchName" value="نبرد بزرگ کولوسئوم" maxlength="24">
+</label>
 </div>
 
-<div class="settings" id="settings">
-  <label>نام بازیکن اول</label>
-  <input id="edit0" value="جک هفت‌تیرکش" maxlength="18">
-  <label>نام بازیکن دوم</label>
-  <input id="edit1" value="بیلی سایه" maxlength="18">
-  <button class="primary" onclick="saveNames()">ذخیره نام‌ها</button>
+<p class="small">
+تمام گوی‌ها قدرت، سرعت، دفاع و انرژی اولیه برابر دارند.
+هیچ گوی برتری ذاتی ندارد. نتیجه مسابقه از اتفاقات و تصمیم‌های تصادفی در طول نبرد شکل می‌گیرد.
+</p>
+
+<h2>شرط‌بندی دو بازیکن</h2>
+
+<div class="betGrid">
+
+<div class="betCard">
+<h3>بازیکن اول</h3>
+<div class="small">موجودی: <b id="wallet1">۱۰۰۰</b> سکه</div>
+
+<label>رتبه اول<select id="p1a"></select></label>
+<label>رتبه دوم<select id="p1b"></select></label>
+<label>رتبه سوم<select id="p1c"></select></label>
+<label>مبلغ شرط<input id="p1stake" type="number" min="1" value="100"></label>
+</div>
+
+<div class="betCard">
+<h3>بازیکن دوم</h3>
+<div class="small">موجودی: <b id="wallet2">۱۰۰۰</b> سکه</div>
+
+<label>رتبه اول<select id="p2a"></select></label>
+<label>رتبه دوم<select id="p2b"></select></label>
+<label>رتبه سوم<select id="p2c"></select></label>
+<label>مبلغ شرط<input id="p2stake" type="number" min="1" value="100"></label>
 </div>
 
 </div>
+
+<p class="small">
+سه رتبه باید متفاوت باشند.
+هر سه رتبه درست: ۱۲ برابر شرط؛ دو رتبه درست: ۳ برابر؛ یک رتبه درست: ۱.۵ برابر؛ هیچ‌کدام: باخت شرط.
+برای مسابقه دو نفره، جایگاه سوم وجود ندارد.
+</p>
+</section>
+
+<section class="panel">
+<h2>تماشاگران کولوسئوم</h2>
+<div class="stats">
+<span>تماشاگران: ۱۰۰ نفر</span>
+<span>شرط‌بندها: ۱۰۲ نفر</span>
+</div>
+<div id="audience"></div>
+<p class="small" id="crowdText">
+تماشاگران به‌صورت خودکار و مستقل شرط می‌بندند.
+</p>
+</section>
+
+<section class="panel">
+<h2>گلادیاتورهای حاضر</h2>
+<div id="roster"></div>
+<div id="result"></div>
+</section>
+
+</aside>
+</main>
+
+<footer>
+تمام سکه‌ها مجازی هستند · بازی بدون پول واقعی · ذخیره اطلاعات در مرورگر
+</footer>
 
 <script>
-let names=['جک هفت‌تیرکش','بیلی سایه'];
-let scores=[0,0];
-let turn=0;
-let shots=0;
-let danger=0;
-let ended=false;
-let sound=true;
-let audio=null;
+(()=>{
+"use strict";
 
-const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const $=id=>document.getElementById(id);
+const canvas=$("arena");
+const ctx=canvas.getContext("2d");
 
-function tone(f=440,d=.12,type='sine',vol=.05){
-  if(!sound)return;
-  try{
-    audio=audio||new(window.AudioContext||window.webkitAudioContext)();
-    if(audio.state==='suspended')audio.resume();
-    let o=audio.createOscillator();
-    let g=audio.createGain();
-    o.type=type;
-    o.frequency.value=f;
-    g.gain.setValueAtTime(vol,audio.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
-    o.connect(g);
-    g.connect(audio.destination);
-    o.start();
-    o.stop(audio.currentTime+d);
-  }catch(e){}
+const W=760,H=620,CX=380,CY=310,R=252;
+
+const colors=[
+"#e84b3c","#4aa8e8","#e7c64a","#9b6be0",
+"#5bc58a","#e58b39","#e76bb0","#9eb7c9",
+"#d5d5d5","#b1d64c","#d17a55","#57d2c8",
+"#a78bfa","#f06a6a","#8eaa57","#f2a65a",
+"#7293c7","#c78dba","#a5a5a5","#dbcf9a"
+];
+
+const names=[
+"شیر سرخ","عقاب آبی","گرگ طلایی","پلنگ بنفش",
+"مار سبز","شاهین آتشین","سایه صورتی","صاعقه نقره‌ای",
+"کبرا سفید","شیر زیتونی","گرگ مسی","عقاب فیروزه‌ای",
+"پلنگ یاسی","شعله سرخ","سپر سبز","تیغه کهربایی",
+"باد آبی","سایه ارغوانی","سنگ خاکستری","خورشید"
+];
+
+const fa=n=>String(Math.round(n)).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+
+let roster=[];
+let fighters=[];
+let running=false;
+let paused=false;
+let finished=false;
+let last=0;
+let elapsed=0;
+let raf=0;
+let logLines=[];
+let spectators=[];
+let bets=[];
+let history=[];
+
+let saved={};
+try{
+ saved=JSON.parse(localStorage.getItem("gladiator_proto")||"{}");
+}catch(e){}
+
+let wallets=Array.isArray(saved.wallets)&&saved.wallets.length===2
+ ? saved.wallets : [1000,1000];
+
+history=Array.isArray(saved.history)?saved.history:[];
+
+function persist(){
+ try{
+ localStorage.setItem("gladiator_proto",JSON.stringify({
+ wallets,history:history.slice(-20)
+ }));
+ }catch(e){}
 }
 
-function update(){
-  document.getElementById('turnName').textContent=names[turn];
-
-  for(let i=0;i<2;i++){
-    document.getElementById('fighter'+i)
-      .classList.toggle('active',turn===i&&!ended);
-
-    document.getElementById('name'+i).textContent=names[i];
-    document.getElementById('score'+i).textContent='امتیاز: '+fa(scores[i]);
-  }
+function makeRoster(){
+ const n=+$("count").value;
+ roster=Array.from({length:n},(_,i)=>({
+ id:i,name:names[i],color:colors[i]
+ }));
 }
 
-function takeTurn(){
-  if(ended)return;
+function optionHTML(slot){
+ let options=roster.map(x=>
+ `<option value="${x.id}">${x.name}</option>`
+ ).join("");
 
-  const btn=document.getElementById('tryBtn');
-  btn.disabled=true;
-
-  document.getElementById('status').innerHTML=
-    'چرخش... <strong>لحظه سرنوشت‌ساز</strong>';
-
-  document.getElementById('gun').classList.add('spin');
-  tone(180,.18,'triangle',.04);
-
-  setTimeout(()=>{
-    document.getElementById('gun').classList.remove('spin');
-
-    shots++;
-
-    // نتیجه این دور از ابتدا تعیین شده و تا پایان دور ثابت می‌ماند.
-    if(shots!==danger+1){
-      tone(620,.14,'sine');
-
-      document.getElementById('status').innerHTML=
-        'این مرحله بی‌خطر بود! <strong>'+names[turn]+'</strong> باقی ماند.';
-
-      turn=1-turn;
-      update();
-      btn.disabled=false;
-
-    }else{
-      ended=true;
-      scores[1-turn]++;
-
-      tone(110,.5,'sawtooth',.07);
-
-      document.getElementById('status').innerHTML='این دور تمام شد.';
-
-      document.getElementById('resultText').innerHTML=
-        names[turn]+' از دور خارج شد!'+
-        '<small>برنده: '+names[1-turn]+'</small>';
-
-      document.getElementById('overlay').classList.add('show');
-
-      update();
-      btn.disabled=true;
-    }
-  },850);
+ if(slot===3 && roster.length===2){
+ options+=`<option value="-1" selected>بدون رتبه سوم</option>`;
+ }
+ return options;
 }
 
-function newRound(){
-  shots=0;
-  danger=Math.floor(Math.random()*6);
-  turn=0;
-  ended=false;
-
-  document.getElementById('overlay').classList.remove('show');
-  document.getElementById('tryBtn').disabled=false;
-
-  document.getElementById('status').innerHTML=
-    'دور تازه شروع شد. نوبت <strong>'+names[turn]+'</strong> است.';
-
-  document.getElementById('cylinder').style.transform=
-    'rotate('+Math.floor(Math.random()*360)+'deg)';
-
-  update();
-  tone(520,.12);
+function fillBets(){
+ for(let p=1;p<=2;p++){
+ ["a","b","c"].forEach((slot,i)=>{
+ const el=$(`p${p}${slot}`);
+ el.innerHTML=optionHTML(i+1);
+ });
+ if(roster.length===2){
+ $(`p${p}a`).value="0";
+ $(`p${p}b`).value="1";
+ $(`p${p}c`).value="-1";
+ }else{
+ $(`p${p}a`).value="0";
+ $(`p${p}b`).value="1";
+ $(`p${p}c`).value="2";
+ }
+ }
 }
 
-function toggleSettings(){
-  document.getElementById('settings').classList.toggle('show');
+function renderRoster(){
+ $("roster").innerHTML=roster.map(x=>
+ `<div class="rosterItem">
+ <i class="dot" style="background:${x.color}"></i>
+ ${x.name}
+ </div>`
+ ).join("");
 }
 
-function saveNames(){
-  names=[
-    document.getElementById('edit0').value.trim()||'بازیکن اول',
-    document.getElementById('edit1').value.trim()||'بازیکن دوم'
-  ];
-  update();
-  document.getElementById('status').innerHTML=
-    'نام‌ها ذخیره شدند. نوبت <strong>'+names[turn]+'</strong> است.';
+function setup(){
+ makeRoster();
+ fillBets();
+ renderRoster();
+ $("wallet1").textContent=fa(wallets[0]);
+ $("wallet2").textContent=fa(wallets[1]);
+ draw();
 }
 
-function toggleSound(){
-  sound=!sound;
-  document.getElementById('soundBtn').textContent=
-    sound?'🔊 صدا: روشن':'🔇 صدا: خاموش';
-  if(sound)tone(500,.1);
+$("count").addEventListener("change",()=>{
+ if(running)return;
+ setup();
+});
+
+function say(msg){
+ $("commentary").textContent="گزارشگر: "+msg;
+ logLines.unshift("• "+msg);
+ logLines=logLines.slice(0,8);
+ $("log").innerHTML=logLines.join("<br>");
 }
 
-update();
+function addAudience(){
+ const box=$("audience");
+ box.innerHTML="";
+ for(let i=0;i<100;i++){
+ const d=document.createElement("div");
+ d.className="aud";
+ d.textContent=["🏛️ تماشاگر","⚔️ طرفدار","🛡️ پیش‌بین","🔥 هوادار"][i%4];
+ box.appendChild(d);
+ }
+}
+
+function validateBets(){
+ const out=[];
+
+ for(let p=1;p<=2;p++){
+ const picks=[
+ +$(`p${p}a`).value,
+ +$(`p${p}b`).value,
+ +$(`p${p}c`).value
+ ];
+
+ const stake=Math.floor(+$(`p${p}stake`).value);
+ const realPicks=picks.filter(x=>x>=0);
+
+ if(new Set(realPicks).size!==realPicks.length){
+ say(`بازیکن ${p}: انتخاب رتبه‌ها نباید تکراری باشد.`);
+ return null;
+ }
+
+ if(!Number.isFinite(stake)||stake<1||stake>wallets[p-1]){
+ say(`بازیکن ${p}: مبلغ شرط معتبر نیست یا موجودی کافی نیست.`);
+ return null;
+ }
+
+ out.push({player:p,picks,stake});
+ }
+ return out;
+}
+
+function start(){
+ if(running)return;
+
+ const chosen=validateBets();
+ if(!chosen)return;
+
+ bets=chosen;
+
+ bets.forEach(b=>{
+ wallets[b.player-1]-=b.stake;
+ });
+
+ persist();
+
+ fighters=roster.map((r)=>{
+ const a=Math.random()*Math.PI*2;
+ const rad=Math.sqrt(Math.random())*R*.68;
+
+ return {
+ ...r,
+ x:CX+Math.cos(a)*rad,
+ y:CY+Math.sin(a)*rad,
+ vx:(Math.random()-.5)*100,
+ vy:(Math.random()-.5)*100,
+ hp:100,
+ alive:true,
+ angle:0,
+ cool:Math.random()*1.5,
+ stun:0,
+ flash:0,
+ place:null
+ };
+ });
+
+ spectators=Array.from({length:100},()=>({
+ pick:Math.floor(Math.random()*roster.length),
+ stake:10+Math.floor(Math.random()*91)
+ }));
+
+ running=true;
+ paused=false;
+ finished=false;
+ elapsed=0;
+ last=0;
+ logLines=[];
+
+ $("startBtn").disabled=true;
+ $("pauseBtn").disabled=false;
+ $("pauseBtn").textContent="توقف";
+ $("roundState").textContent=$("matchName").value+" · در جریان";
+
+ say("دروازه‌ها باز شدند! همه گلادیاتورها شانس برابر دارند. شرط‌ها بسته شدند.");
+
+ renderAudience();
+ raf=requestAnimationFrame(loop);
+}
+
+function renderAudience(){
+ let sums=Array(roster.length).fill(0);
+
+ spectators.forEach(s=>{
+ sums[s.pick]+=s.stake;
+ });
+
+ const sorted=sums.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
+
+ $("crowdText").textContent=
+ `محبوب‌ترین انتخاب جمعیت: ${roster[sorted[0].i].name}
+ · مجموع شرط‌های مجازی تماشاگران: ${fa(sums.reduce((a,b)=>a+b,0))} سکه`;
+}
+
+function pause(){
+ if(!running)return;
+
+ paused=!paused;
+ $("pauseBtn").textContent=paused?"ادامه":"توقف";
+
+ if(!paused){
+ last=0;
+ raf=requestAnimationFrame(loop);
+ }else{
+ cancelAnimationFrame(raf);
+ }
+}
+
+function reset(){
+ cancelAnimationFrame(raf);
+
+ running=false;
+ paused=false;
+ finished=false;
+ fighters=[];
+
+ $("startBtn").disabled=false;
+ $("pauseBtn").disabled=true;
+ $("roundState").textContent="آماده‌سازی مسابقه";
+ $("aliveCount").textContent="گلادیاتورها: —";
+ $("timer").textContent="۰۰:۰۰";
+ $("result").innerHTML="";
+
+ say("میدان آماده است. شرط‌های مسابقه بعدی را انتخاب کنید.");
+ draw();
+}
+
+function dist(a,b){
+ return Math.hypot(a.x-b.x,a.y-b.y);
+}
+
+function eliminate(f,reason){
+ if(!f.alive)return;
+
+ f.alive=false;
+
+ const remaining=fighters.filter(x=>x.alive).length;
+
+ // جایگاه حذف‌شده بر اساس تعداد باقی‌مانده‌ها
+ f.place=remaining+1;
+
+ if(reason==="trap"){
+ say(`${f.name} در محدوده تله گرفتار شد و از میدان حذف شد!`);
+ }else{
+ say(`${f.name} پس از ضربه‌های پیاپی از پا درآمد!`);
+ }
+
+ // آخرین بازمانده قهرمان است
+ if(remaining===1){
+ const winner=fighters.find(x=>x.alive);
+ winner.place=1;
+ finishMatch();
+ }else if(remaining===0){
+ finishMatch();
+ }else if(remaining===2){
+ say("سه گلادیاتور باقی مانده‌اند! نبرد برای سکوی قهرمانی ادامه دارد!");
+ }else if(remaining===1){
+ say("دوئل نهایی آغاز شد!");
+ }
+}
+
+function update(dt){
+ elapsed+=dt;
+
+ let alive=fighters.filter(f=>f.alive);
+
+ const phase=elapsed%18;
+ const trapAngle=elapsed*.28;
+
+ for(const f of alive){
+
+ f.cool-=dt;
+ f.stun=Math.max(0,f.stun-dt);
+ f.flash=Math.max(0,f.flash-dt);
+
+ const enemies=alive.filter(o=>o!==f);
+
+ if(enemies.length && f.stun<=0){
+
+ // انتخاب هدف به نزدیک‌ترین رقیب
+ const nearby=enemies.sort((a,b)=>dist(f,a)-dist(f,b))[0];
+
+ const dx=nearby.x-f.x;
+ const dy=nearby.y-f.y;
+ const d=Math.hypot(dx,dy)||1;
+
+ f.angle=Math.atan2(dy,dx);
+
+ if(d>45){
+ f.vx+=dx/d*32*dt;
+ f.vy+=dy/d*32*dt;
+ }
+ else if(f.cool<=0){
+
+ f.cool=.65+Math.random()*1.1;
+
+ if(Math.random()<.58){
+
+ const damage=8+Math.random()*9;
+
+ nearby.hp-=damage;
+ nearby.stun=.16+Math.random()*.22;
+ nearby.flash=.2;
+
+ nearby.vx+=dx/d*(95+Math.random()*60);
+ nearby.vy+=dy/d*(95+Math.random()*60);
+
+ f.vx-=dx/d*12;
+ f.vy-=dy/d*12;
+
+ say(`${f.name} با شمشیر ضربه زد! ${nearby.name} آسیب دید و عقب رانده شد.`);
+
+ if(nearby.hp<=0){
+ eliminate(nearby,"fight");
+ }
+
+ }else{
+ // گاهی حمله ناموفق یا عقب‌نشینی
+ f.vx-=dx/d*35;
+ f.vy-=dy/d*35;
+ }
+ }
+ }
+
+ // برخورد با دیواره میدان
+ let dx=f.x-CX;
+ let dy=f.y-CY;
+ let d=Math.hypot(dx,dy)||1;
+
+ if(d>R-19){
+ const nx=dx/d;
+ const ny=dy/d;
+
+ f.x=CX+nx*(R-19);
+ f.y=CY+ny*(R-19);
+
+ const dot=f.vx*nx+f.vy*ny;
+
+ if(dot>0){
+ f.vx-=1.8*dot*nx;
+ f.vy-=1.8*dot*ny;
+ }
+ }
+
+ // تیغه خطرناک چرخان
+ let ang=(Math.atan2(f.y-CY,f.x-CX)-trapAngle+Math.PI*4)%(Math.PI*2);
+
+ if(phase>5&&phase<8&&Math.abs(ang-Math.PI)<.18&&Math.random()<dt*.55){
+ f.hp-=13;
+ f.flash=.25;
+ f.vx+=(Math.random()-.5)*100;
+ f.vy+=(Math.random()-.5)*100;
+
+ say(`تیغه چرخان به محدوده ${f.name} رسید!`);
+
+ if(f.hp<=0){
+ eliminate(f,"trap");
+ }
+ }
+
+ // اصطکاک و محدودیت سرعت
+ f.vx*=Math.pow(.985,dt*60);
+ f.vy*=Math.pow(.985,dt*60);
+
+ const speed=Math.hypot(f.vx,f.vy);
+
+ if(speed>145){
+ f.vx=f.vx/speed*145;
+ f.vy=f.vy/speed*145;
+ }
+
+ f.x+=f.vx*dt;
+ f.y+=f.vy*dt;
+ }
+
+ // برخورد فیزیکی گوی‌ها
+ alive=fighters.filter(f=>f.alive);
+
+ for(let i=0;i<alive.length;i++){
+ for(let j=i+1;j<alive.length;j++){
+
+ const a=alive[i],b=alive[j];
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const d=Math.hypot(dx,dy)||.01;
+
+ if(d<29){
+ const nx=dx/d,ny=dy/d;
+ const overlap=(29-d)/2;
+
+ a.x-=nx*overlap;
+ a.y-=ny*overlap;
+ b.x+=nx*overlap;
+ b.y+=ny*overlap;
+
+ const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+
+ if(rel<0){
+ const impulse=-rel*.65;
+ a.vx-=impulse*nx;
+ a.vy-=impulse*ny;
+ b.vx+=impulse*nx;
+ b.vy+=impulse*ny;
+ }
+ }
+ }
+ }
+
+ // سقف زمانی برای جلوگیری از مسابقه بی‌پایان
+ if(elapsed>150&&running){
+ const left=fighters.filter(f=>f.alive).sort((a,b)=>b.hp-a.hp);
+
+ left.forEach((f,i)=>{
+ f.place=i+1;
+ f.alive=false;
+ });
+
+ finishMatch();
+ }
+
+ $("aliveCount").textContent=
+ `باقی‌مانده: ${fighters.filter(f=>f.alive).length} / ${fighters.length}`;
+
+ $("timer").textContent=
+ fa(Math.floor(elapsed/60)).padStart(2,"۰")+":"+
+ fa(Math.floor(elapsed%60)).padStart(2,"۰");
+}
+
+function finishMatch(){
+ if(finished)return;
+
+ finished=true;
+ running=false;
+ cancelAnimationFrame(raf);
+
+ // در صورت پایان اضطراری، بازماندگان بر اساس انرژی رتبه می‌گیرند
+ const remaining=fighters.filter(f=>f.alive).sort((a,b)=>b.hp-a.hp);
+
+ remaining.forEach((f,i)=>{
+ f.place=i+1;
+ f.alive=false;
+ });
+
+ const podium=[1,2,3].map(p=>
+ fighters.find(f=>f.place===p)
+ ).filter(Boolean);
+
+ let html="<b>سکوی قهرمانی:</b><br>";
+
+ const medals=["🥇","🥈","🥉"];
+
+ podium.forEach((f,i)=>{
+ html+=`${medals[i]} ${f.name}<br>`;
+ });
+
+ html+="<br><b>تسویه شرط‌ها:</b><br>";
+
+ bets.forEach(b=>{
+ let exact=0;
+
+ for(let i=0;i<3;i++){
+ const actual=podium[i]?podium[i].id:-1;
+ if(b.picks[i]===actual)exact++;
+ }
+
+ const multiplier=exact===3?12:exact===2?3:exact===1?1.5:0;
+ const win=Math.floor(b.stake*multiplier);
+
+ wallets[b.player-1]+=win;
+
+ html+=`بازیکن ${b.player}: ${exact} پیش‌بینی درست · `+
+ (win?`دریافت ${fa(win)} سکه`:"شرط بازنده شد")+"<br>";
+
+ history.push({
+ player:b.player,
+ podium:podium.map(f=>f.name),
+ exact,
+ win
+ });
+ });
+
+ persist();
+
+ $("wallet1").textContent=fa(wallets[0]);
+ $("wallet2").textContent=fa(wallets[1]);
+
+ $("result").innerHTML=html;
+
+ $("roundState").textContent="مسابقه به پایان رسید";
+ $("startBtn").disabled=false;
+ $("pauseBtn").disabled=true;
+
+ say(`قهرمان میدان ${podium[0]?.name||"مشخص نشد"} است! جمعیت کولوسئوم به پا می‌خیزد!`);
+}
+
+function loop(ts){
+ if(!running||paused)return;
+
+ if(!last)last=ts;
+
+ let dt=Math.min((ts-last)/1000,.04)*+$("speed").value;
+ last=ts;
+
+ const steps=Math.max(1,Math.ceil(dt/.016));
+
+ for(let i=0;i<steps;i++){
+ update(dt/steps);
+ }
+
+ draw();
+
+ if(running){
+ raf=requestAnimationFrame(loop);
+ }
+}
+
+function draw(){
+
+ ctx.clearRect(0,0,W,H);
+
+ // معماری حلقه‌ای کولوسئوم
+ ctx.fillStyle="#241a14";
+ ctx.fillRect(0,0,W,H);
+
+ for(let r=R+53;r>R+8;r-=11){
+ ctx.beginPath();
+ ctx.arc(CX,CY,r,0,Math.PI*2);
+ ctx.strokeStyle=r%22?"#70502f":"#a47b46";
+ ctx.lineWidth=8;
+ ctx.stroke();
+ }
+
+ // تماشاگران
+ for(let i=0;i<100;i++){
+ const a=i/100*Math.PI*2;
+ const x=CX+Math.cos(a)*(R+34);
+ const y=CY+Math.sin(a)*(R+34);
+
+ ctx.beginPath();
+ ctx.arc(x,y,3.2,0,Math.PI*2);
+ ctx.fillStyle=["#d8b36c","#8c9a9e","#b65b42","#d5c9ad"][i%4];
+ ctx.fill();
+ }
+
+ // کف میدان
+ const g=ctx.createRadialGradient(CX,CY,20,CX,CY,R);
+ g.addColorStop(0,"#c6a36a");
+ g.addColorStop(1,"#88643c");
+
+ ctx.beginPath();
+ ctx.arc(CX,CY,R,0,Math.PI*2);
+ ctx.fillStyle=g;
+ ctx.fill();
+
+ ctx.save();
+ ctx.beginPath();
+ ctx.arc(CX,CY,R,0,Math.PI*2);
+ ctx.clip();
+
+ // بخش‌بندی کف میدان
+ for(let i=0;i<18;i++){
+ ctx.beginPath();
+ ctx.moveTo(CX,CY);
+ ctx.arc(CX,CY,R,i*Math.PI/9,(i+1)*Math.PI/9);
+ ctx.closePath();
+ ctx.fillStyle=i%2?"#ffffff08":"#24150c0b";
+ ctx.fill();
+ }
+
+ // دریچه‌های تله
+ for(let i=0;i<4;i++){
+ const a=i*Math.PI/2+.5;
+ const x=CX+Math.cos(a)*160;
+ const y=CY+Math.sin(a)*160;
+
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(a);
+ ctx.fillStyle="#453323";
+ ctx.fillRect(-24,-15,48,30);
+ ctx.strokeStyle="#d5b77b";
+ ctx.strokeRect(-24,-15,48,30);
+ ctx.restore();
+ }
+
+ // تیغه چرخان
+ if(elapsed%18>5&&elapsed%18<8){
+ ctx.beginPath();
+ ctx.arc(CX,CY,176,elapsed*.28+Math.PI-.18,elapsed*.28+Math.PI+.18);
+ ctx.strokeStyle="#e44732";
+ ctx.lineWidth=16;
+ ctx.stroke();
+ }
+
+ ctx.restore();
+
+ ctx.beginPath();
+ ctx.arc(CX,CY,R,0,Math.PI*2);
+ ctx.strokeStyle="#e0c18a";
+ ctx.lineWidth=5;
+ ctx.stroke();
+
+ // نشان وسط میدان
+ ctx.beginPath();
+ ctx.arc(CX,CY,35,0,Math.PI*2);
+ ctx.fillStyle="#5d4127";
+ ctx.fill();
+ ctx.strokeStyle="#d8b46b";
+ ctx.lineWidth=3;
+ ctx.stroke();
+
+ ctx.fillStyle="#f0d39a";
+ ctx.font="bold 15px Tahoma";
+ ctx.textAlign="center";
+ ctx.fillText("ROMA",CX,CY+5);
+
+ // گوی‌ها و شمشیرها
+ fighters.forEach(f=>{
+
+ if(!f.alive&&!finished)return;
+
+ ctx.save();
+ ctx.translate(f.x,f.y);
+
+ // سایه
+ ctx.beginPath();
+ ctx.ellipse(2,7,17,10,0,0,Math.PI*2);
+ ctx.fillStyle="#24160e88";
+ ctx.fill();
+
+ // شمشیر
+ ctx.save();
+ ctx.rotate(f.angle);
+
+ ctx.strokeStyle="#ddd8c9";
+ ctx.lineWidth=4;
+ ctx.beginPath();
+ ctx.moveTo(10,-2);
+ ctx.lineTo(27,-2);
+ ctx.stroke();
+
+ ctx.strokeStyle="#6b4425";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.moveTo(8,-7);
+ ctx.lineTo(8,4);
+ ctx.stroke();
+
+ ctx.restore();
+
+ // بدنه گوی
+ ctx.beginPath();
+ ctx.arc(0,0,14,0,Math.PI*2);
+ ctx.fillStyle=f.flash>0?"#fff":f.color;
+ ctx.fill();
+
+ ctx.strokeStyle="#f5dfb1";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ // برق روی سطح
+ ctx.beginPath();
+ ctx.arc(-4,-5,4,0,Math.PI*2);
+ ctx.fillStyle="#ffffff66";
+ ctx.fill();
+
+ // نوار انرژی
+ ctx.fillStyle="#311d17";
+ ctx.fillRect(-16,-23,32,5);
+
+ ctx.fillStyle=f.hp>55?"#65c47a":f.hp>25?"#e7c451":"#d94c3e";
+ ctx.fillRect(-16,-23,32*Math.max(0,f.hp/100),5);
+
+ ctx.restore();
+
+ // رتبه نهایی
+ if(!f.alive&&f.place&&f.place<=3){
+ ctx.fillStyle="#fff0c8";
+ ctx.font="bold 13px Tahoma";
+ ctx.fillText(["🥇","🥈","🥉"][f.place-1],f.x,f.y-26);
+ }
+
+ });
+
+ ctx.fillStyle="#f3dfb8";
+ ctx.font="bold 15px Tahoma";
+ ctx.textAlign="center";
+ ctx.fillText("COLOSSEUM",CX,35);
+}
+
+$("startBtn").addEventListener("click",start);
+$("pauseBtn").addEventListener("click",pause);
+$("resetBtn").addEventListener("click",reset);
+
+setup();
+addAudience();
+
+$("wallet1").textContent=fa(wallets[0]);
+$("wallet2").textContent=fa(wallets[1]);
+
+})();
 </script>
 </body>
 </html>
