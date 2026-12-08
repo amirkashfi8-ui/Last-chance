@@ -57,12 +57,12 @@ td,th{padding:8px;border-bottom:1px solid #414552;text-align:right}
 </header>
 <nav>
 <button class="active" data-tab="arena">میدان نبرد</button>
+<button data-tab="bets">🎲 شرط‌بندی بازیکنان</button>
 <button data-tab="tournament">تورنمنت</button>
 <button data-tab="history">تاریخچه</button>
 <button data-tab="settings">تنظیمات</button>
 </nav>
 <main>
-
 <section id="arena" class="panel active">
 <h2>⚔️ میدان گلادیاتورها</h2>
 <div class="grid">
@@ -98,7 +98,6 @@ td,th{padding:8px;border-bottom:1px solid #414552;text-align:right}
 <h3>🏆 نتیجه و سکوی قهرمانی</h3>
 <div id="result" class="card">هنوز مسابقه‌ای برگزار نشده است.</div>
 </section>
-
 <section id="bets" class="panel">
 <h2>🎲 شرط‌بندی بازیکنان</h2>
 <div class="grid">
@@ -108,7 +107,6 @@ td,th{padding:8px;border-bottom:1px solid #414552;text-align:right}
 <div id="players"></div>
 <p class="small">شرط‌ها فقط با سکه مجازی هستند. شرط‌ها با شروع مسابقه قفل می‌شوند. نتیجه شرط‌بندی هیچ تأثیری بر قدرت گلادیاتورها ندارد.</p>
 </section>
-
 <section id="tournament" class="panel">
 <h2>🏆 تورنمنت گلادیاتورها</h2>
 <div class="grid">
@@ -120,14 +118,12 @@ td,th{padding:8px;border-bottom:1px solid #414552;text-align:right}
 <div id="bracket"></div>
 <button class="btn gold" id="nextTournament" style="width:100%;margin-top:10px" disabled>شروع مسابقه بعدی</button>
 </section>
-
 <section id="history" class="panel">
 <h2>📜 تاریخچه مسابقات</h2>
 <div id="matchHistory" class="card">تاریخچه‌ای وجود ندارد.</div>
 <h2>👑 تالار افتخارات قهرمانان</h2>
 <div id="champions" class="card">هنوز قهرمانی ثبت نشده است.</div>
 </section>
-
 <section id="settings" class="panel">
 <h2>⚙️ تنظیمات بازی</h2>
 <div class="card">
@@ -144,9 +140,7 @@ td,th{padding:8px;border-bottom:1px solid #414552;text-align:right}
 <div id="roster"></div>
 <button class="btn gold" id="saveRoster">ذخیره تغییرات گلادیاتورها</button>
 </section>
-
 </main>
-
 <script>
 const $=id=>document.getElementById(id);
 const canvas=$('arenaCanvas'),ctx=canvas.getContext('2d');
@@ -167,7 +161,6 @@ temple:{bg:'#555044',line:'#b8a88a',hazard:'#bd8c36'}
 };
 const names=['مارس','آشیل','لئون','ماکسیموس','اسپارتاکوس','آرس','رومولوس','هکتور','دراکو','تایتان','نرو','کاسيوس','آنتون','بروتوس','آگِر','سزار','آلفا','زئوس','آکیلس','وولکان'];
 const colors=['#e74c3c','#3498db','#f1c40f','#2ecc71','#9b59b6','#e67e22','#1abc9c','#ecf0f1','#d35400','#8e44ad','#16a085','#f39c12','#c0392b','#2980b9','#7f8c8d','#d6a2e8','#a3cb38','#12cbc4','#ee5a24','#9980fa'];
-
 function loadRoster(){
  let saved=JSON.parse(localStorage.getItem('glad_roster')||'null');
  roster=saved||names.map((n,i)=>({name:n,color:colors[i]}));
@@ -175,14 +168,12 @@ function loadRoster(){
 loadRoster();
 for(let i=2;i<=20;i++)$('fighterCount').add(new Option(i+' گلادیاتور',i));
 $('fighterCount').value=8;
-
 function tab(id){
  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-
 function log(msg){
  const d=document.createElement('div');d.textContent='• '+msg;
  $('log').prepend(d);
@@ -214,7 +205,6 @@ function updateSettings(){
 updateSettings();
 ['soundOn','effectsOn','masterVol','effectVol'].forEach(id=>$(id).oninput=()=>{settings.sound=$('soundOn').checked;settings.effects=$('effectsOn').checked;settings.master=+$('masterVol').value;settings.effect=+$('effectVol').value;$('masterVal').textContent=settings.master+'%';$('effectVal').textContent=settings.effect+'%';saveSettings()});
 $('testSound').onclick=()=>sound(500,.2);
-
 function renderRoster(){
  $('roster').innerHTML='';
  roster.forEach((f,i)=>{
@@ -228,7 +218,6 @@ function renderRoster(){
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('saveRoster').onclick=()=>{localStorage.setItem('glad_roster',JSON.stringify(roster));renderBetPlayers();log('فهرست گلادیاتورها ذخیره شد.')};
 renderRoster();
-
 function wallet(i){if(wallets[i]===undefined)wallets[i]=1000;return wallets[i]}
 function renderBetPlayers(){
  const count=+$('humanCount').value;
@@ -257,7 +246,6 @@ function fillSelect(sel,ids=null){
 function saveWallets(){localStorage.setItem('glad_wallets',JSON.stringify(wallets))}
 $('humanCount').onchange=renderBetPlayers;
 renderBetPlayers();
-
 function setBetMode(mode,ids){
  const count=+$('humanCount').value;
  for(let i=0;i<count;i++){
@@ -312,7 +300,6 @@ function settleBets(ranking,mode){
 function createFighters(ids){
  const terrain=$('terrain').value;
  fighters=ids.map((id,i)=>{
-  // شروع پراکنده در تمام نقاط میدان؛ بدون صف و آرایش روبه‌رو
   const angle=random(0,Math.PI*2),rad=Math.sqrt(Math.random())*R*.72;
   return {id,x:C+Math.cos(angle)*rad,y:C+Math.sin(angle)*rad,
    vx:random(-1,1),vy:random(-1,1),hp:100,max:100,alive:true,
@@ -341,7 +328,6 @@ function startFight(ids,mode='normal'){
 $('startBtn').onclick=()=>{
  if(tournament&&tournament.active&&matchMode==='tournament')return;
  const n=+$('fighterCount').value;
- $('terrain').value=$('terrain').value;
  setBetMode('normal',roster.slice(0,n).map((_,i)=>i));
  startFight(roster.slice(0,n).map((_,i)=>i),'normal');
 };
@@ -367,7 +353,6 @@ function nearestEnemy(f){
  return best;
 }
 function chooseTarget(f){
- // تغییر هدف مداوم؛ درگیری گروهی و حمله از چند جهت
  const nearby=fighters.filter(e=>e!==f&&e.alive&&distance(f,e)<230);
  if(nearby.length&&Math.random()<.58)return nearby[Math.floor(Math.random()*nearby.length)];
  return nearestEnemy(f);
@@ -401,24 +386,20 @@ function updateFighter(f,dt){
  if(f.target&&f.target.alive){tx=f.target.x;ty=f.target.y}
  let dx=tx-f.x,dy=ty-f.y,dist=Math.hypot(dx,dy)||1;
  let desired=Math.atan2(dy,dx);
- // حرکت منحنی و پرسه‌زنی برای جلوگیری از دوئل خطی
  let strafe=Math.sin((performance.now()/370)+f.id*2.7)*.75;
  let speed=$('terrain').value==='ice'?1.5:1.85;
  if(f.stun>0)speed*=.25;
  let vx=Math.cos(desired)*speed+Math.cos(desired+Math.PI/2)*strafe*.9;
  let vy=Math.sin(desired)*speed+Math.sin(desired+Math.PI/2)*strafe*.9;
- // عقب‌نشینی کوتاه و تغییر مسیر گاه‌به‌گاه
  if(dist<48&&Math.random()<.025){vx*=-.7;vy*=-.7}
  f.vx=f.vx*.82+vx*.18;f.vy=f.vy*.82+vy*.18;
  f.x+=f.vx*dt;f.y+=f.vy*dt;
  f.angle=Math.atan2(f.vy,f.vx);
- // مرز میدان
  let ox=f.x-C,oy=f.y-C,rr=Math.hypot(ox,oy);
  if(rr>R-20){f.x=C+ox/rr*(R-20);f.y=C+oy/rr*(R-20);f.vx-=ox/rr*1.5;f.vy-=oy/rr*1.5}
  if(f.target&&f.target.alive&&dist<43&&f.cool<=0&&Math.random()<.12*dt){
   damage(f,f.target);f.cool=random(20,40);
  }
- // آسیب محیطی متناسب با میدان
  if(Math.random()<.0012*dt){
   let terrain=$('terrain').value;
   if(terrain==='lava'&&Math.random()<.7||terrain==='temple'&&Math.random()<.4){
@@ -429,7 +410,6 @@ function updateFighter(f,dt){
 }
 function update(dt){
  const alive=fighters.filter(f=>f.alive);
- // برخورد فیزیکی بین تمام مبارزان؛ هل دادن جمعی
  for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive.length;j++){
   const a=alive[i],b=alive[j],d=distance(a,b);
   if(d>0&&d<25){
@@ -448,7 +428,6 @@ function draw(){
  const terrain=terrains[$('terrain').value]||terrains.rome;
  ctx.clearRect(0,0,W,W);
  ctx.fillStyle=terrain.bg;ctx.fillRect(0,0,W,W);
- // بافت زمین
  for(let i=0;i<110;i++){
   const x=(i*83)%W,y=(i*137)%W;
   ctx.fillStyle=i%2?'#ffffff0b':'#00000012';ctx.fillRect(x,y,random(3,8),2);
@@ -469,7 +448,6 @@ function draw(){
   for(let i=0;i<8;i++){let a=i*Math.PI/4;ctx.fillStyle='#35332c';ctx.fillRect(Math.cos(a)*260-10,Math.sin(a)*260-10,20,20)}
  }
  ctx.restore();
- // ذرات برخورد
  particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/25);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
  fighters.forEach(f=>{
   if(!f.alive)return;
@@ -478,7 +456,6 @@ function draw(){
   ctx.fillStyle=f.flash>0?'#fff':f.color;
   ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fill();
   ctx.shadowBlur=0;
-  // شمشیر کوچک کنار گوی
   ctx.strokeStyle='#e7e5dc';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(5,-5);ctx.lineTo(26,-5);ctx.stroke();
   ctx.strokeStyle='#79552e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(5,-11);ctx.lineTo(5,1);ctx.stroke();
   ctx.restore();
@@ -523,7 +500,6 @@ function renderHistory(){
  $('champions').innerHTML=Object.keys(counts).length?Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="card">👑 ${esc(n)} — ${c} قهرمانی</div>`).join(''):'هنوز قهرمانی ثبت نشده است.';
 }
 renderHistory();
-
 function createTournament(){
  if(running){alert('ابتدا مسابقه جاری را تمام یا متوقف کن.');return}
  const n=+$('tCount').value;
@@ -607,8 +583,6 @@ function finishTournament(){
 }
 $('createTournament').onclick=createTournament;
 $('nextTournament').onclick=startTournamentNext;
-
-// شروع اولیه با یک صحنه آماده
 function idleScene(){
  fighters=roster.slice(0,8).map((f,i)=>({id:i,name:f.name,color:f.color,x:C+Math.cos(i*2.4)*150,y:C+Math.sin(i*2.4)*150,hp:100,alive:true,angle:0}));
  draw();
