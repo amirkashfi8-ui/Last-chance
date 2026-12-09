@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>GLADIATOR ARENA — LEAGUE EDITION</title>
+<title>GLADIATOR ARENA — LEAGUE & ARENA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0c0e14;color:#f3ede2;font-family:Tahoma,Arial,sans-serif;overscroll-behavior-y:contain}
-header{text-align:center;padding:16px 10px;background:radial-gradient(circle at top,#673d1e,#20140c 72%);border-bottom:2px solid #c99344;box-shadow:0 4px 24px #000a}
-header h1{margin:0;color:#f6ca7d;font-size:27px;letter-spacing:2px;text-shadow:0 2px 10px #000}
+body{margin:0;background:#0b0d13;color:#f3ede2;font-family:Tahoma,Arial,sans-serif;overscroll-behavior-y:contain}
+header{text-align:center;padding:15px 10px;background:radial-gradient(circle at top,#673d1e,#1e130b 72%);border-bottom:2px solid #c99344;box-shadow:0 4px 24px #000a}
+header h1{margin:0;color:#f6ca7d;font-size:26px;letter-spacing:2px;text-shadow:0 2px 10px #000}
 header p{margin:5px 0 0;color:#dec9a6;font-size:12px}
-nav{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:#151822;border-bottom:1px solid #2b3042;position:sticky;top:0;z-index:10}
+nav{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:#141720;border-bottom:1px solid #2b3042;position:sticky;top:0;z-index:10}
 button,select,input{font:inherit}
 nav button,.btn{border:1px solid #6b5537;background:#242936;color:#f3ede2;padding:9px 13px;border-radius:8px;cursor:pointer;transition:.15s}
 nav button:hover,.btn:hover{background:#313748}
 nav button.active,.btn.gold{background:linear-gradient(180deg,#be8136,#84541f);border-color:#e4b468;color:#fff;font-weight:bold}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-main{max-width:1140px;margin:auto;padding:10px}
+main{max-width:1280px;margin:auto;padding:10px}
 .panel{display:none;background:#161924;border:1px solid #2f3548;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 10px 28px #0006}
 .panel.active{display:block}
 h2{font-size:18px;color:#f2c579;margin:4px 0 12px}
@@ -38,34 +38,36 @@ input[type=range]{padding:0;accent-color:#d8a354}
 .chip{padding:4px 8px;font-size:11px;border-radius:6px;border:1px solid #5c4b34;background:#2b3142;color:#f4d59c;cursor:pointer}
 .chip:hover{background:#3b4359}
 
-/* میدان نبرد بزرگ‌تر و متمرکز */
-.stageShell{background:#12151f;border:1px solid #3a3226;border-radius:15px;padding:10px;box-shadow:0 12px 34px #000a}
-#arenaWrap{position:relative;max-width:820px;margin:0 auto}
-canvas{display:block;width:100%;aspect-ratio:1/1;background:#1c1712;border-radius:14px;border:3px solid #b58442;box-shadow:0 10px 30px #000b;touch-action:manipulation}
-#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:16px}
-#overlay span{background:#090b10d9;border:1px solid #d5a25499;padding:13px 22px;border-radius:12px;color:#f8dca7;font-weight:bold;font-size:15px;box-shadow:0 6px 24px #000a}
+/* قاب بزرگ میدان نبرد و زیرنویس */
+.stageShell{background:#11141d;border:1px solid #423625;border-radius:16px;padding:12px;box-shadow:0 14px 36px #000b}
+.arenaWrap{position:relative;width:100%;max-width:1180px;margin:0 auto}
+.arenaCanvas{display:block;width:100%;height:560px;background:#1b1611;border-radius:14px;border:3px solid #b58442;box-shadow:0 10px 30px #000c;touch-action:manipulation}
+.overlayBox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:16px}
+.overlayBox span{background:#090b10de;border:1px solid #d5a25499;padding:13px 22px;border-radius:12px;color:#f8dca7;font-weight:bold;font-size:15px;box-shadow:0 6px 24px #000a}
 
-/* زیرنویس زنده درست زیر تصویر مسابقه */
-#liveSubtitleBox{max-width:820px;margin:10px auto 0;background:linear-gradient(90deg,#2c2115,#1b1f2c,#2c2115);border:1px solid #8a6432;border-radius:11px;padding:10px 14px;box-shadow:0 4px 16px #0007}
-.subTag{display:inline-block;background:#9e6c2b;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
-#commentary{display:inline;color:#fae0ae;font-size:13px;font-weight:bold;line-height:1.7}
-#subHistoryMini{margin-top:6px;padding-top:6px;border-top:1px dashed #3d382f;font-size:11px;color:#c7c1b6;display:flex;gap:12px;flex-wrap:wrap}
+.subtitleBox{width:100%;max-width:1180px;margin:10px auto 0;background:linear-gradient(90deg,#2c2115,#191d2a,#2c2115);border:1px solid #8c6532;border-radius:11px;padding:10px 14px;box-shadow:0 4px 16px #0007}
+.subTag{display:inline-block;background:#a16e2c;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.subMain{display:inline;color:#fae0ae;font-size:13px;font-weight:bold;line-height:1.7}
+.subMini{margin-top:6px;padding-top:6px;border-top:1px dashed #3d382f;font-size:11px;color:#c7c1b6;display:flex;gap:14px;flex-wrap:wrap}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.stat{background:#202534;border:1px solid #333a4e;padding:10px;border-radius:10px;text-align:center}
-.stat b{display:block;color:#f3c679;font-size:19px;margin-top:4px}
-#log{height:135px;overflow:auto;background:#0d1017;border:1px solid #282e3e;border-radius:10px;padding:9px;font-size:12px;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stat{background:#202534;border:1px solid #333a4e;padding:9px;border-radius:10px;text-align:center}
+.stat b{display:block;color:#f3c679;font-size:18px;margin-top:4px}
+.logBox{height:130px;overflow:auto;background:#0d1017;border:1px solid #282e3e;border-radius:10px;padding:9px;font-size:12px;line-height:1.9}
 .betGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .betGrid .card{margin:0}
 .hidden{display:none!important}
 .good{color:#7ce08c;font-weight:bold}
 .bad{color:#ff7e7e;font-weight:bold}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:#2d3448;color:#f5d396;border:1px solid #594b34}
-.bannerWarn{background:#3b2812;border:1px solid #bd7f33;color:#f9da9e;padding:9px 12px;border-radius:10px;font-size:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{padding:8px 6px;border-bottom:1px solid #343b4f;text-align:right}
 th{color:#f3c679;background:#1a1f2c}
 .shopItem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#242939;border:1px solid #3c435a;border-radius:10px;padding:10px;margin:7px 0;flex-wrap:wrap}
+@media(max-width:760px){
+ .arenaCanvas{height:380px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:640px){
  main{padding:7px}
  .grid,.grid3,.betGrid{grid-template-columns:1fr}
@@ -91,15 +93,6 @@ th{color:#f3c679;background:#1a1f2c}
 <main>
 <!-- تب ۱: میدان نبرد -->
 <section id="arena" class="panel active">
-<div id="tourneyBanner" class="bannerWarn hidden">
-<span id="tourneyBannerText">مسابقه تورنمنت در جریان است</span>
-<button class="btn" id="backToTourneyBtn" style="padding:5px 10px;font-size:11px">مشاهده جدول تورنمنت</button>
-</div>
-<div id="leagueBanner" class="bannerWarn hidden">
-<span id="leagueBannerText">مسابقه لیگ در جریان است</span>
-<button class="btn" id="backToLeagueBtn" style="padding:5px 10px;font-size:11px">مشاهده جدول لیگ</button>
-</div>
-
 <h2>⚔️ میدان گلادیاتورها</h2>
 <div class="grid">
 <div><label>تعداد گلادیاتورها</label><select id="fighterCount"></select></div>
@@ -120,28 +113,15 @@ th{color:#f3c679;background:#1a1f2c}
 <div><label>وضعیت</label><div class="card" id="status" style="margin:0">آماده نبرد</div></div>
 </div>
 
-<div class="stageShell">
- <div id="arenaWrap">
-  <canvas id="arenaCanvas" width="800" height="800"></canvas>
-  <div id="overlay"><span>آماده شروع نبرد</span></div>
- </div>
- <div id="liveSubtitleBox">
-  <span class="subTag">زیرنویس زنده</span>
-  <div id="commentary">گلادیاتورها منتظر فرمان شروع هستند...</div>
-  <div id="subHistoryMini">
-   <span id="subPrev1">—</span>
-   <span id="subPrev2">—</span>
-  </div>
- </div>
-</div>
+<div id="arenaMountNormal"></div>
 
 <div class="stats">
 <div class="stat">گلادیاتورهای زنده<b id="aliveCount">0</b></div>
-<div class="stat">گوی‌های فعال در میدان<b id="orbCount">0</b></div>
+<div class="stat">حیوانات وحشی در میدان<b id="beastCount">0</b></div>
+<div class="stat">گوی‌های فعال<b id="orbCount">0</b></div>
 <div class="stat">هیجان تماشاگران<b id="crowdMood">55%</b></div>
 </div>
 
-<!-- شرط‌بندی -->
 <div class="card" id="betArea" style="margin-top:12px">
 <h2>🎲 شرط‌بندی مسابقه</h2>
 <div class="grid">
@@ -153,12 +133,12 @@ th{color:#f3c679;background:#1a1f2c}
 </div>
 
 <h3>گزارش کامل نبرد</h3>
-<div id="log"></div>
+<div id="log" class="logBox"></div>
 <h3>🏆 نتیجه و سکوی قهرمانی</h3>
 <div id="result" class="card">هنوز مسابقه‌ای برگزار نشده است.</div>
 </section>
 
-<!-- تب ۲: گلادیاتور شخصی و فروشگاه -->
+<!-- تب ۲: قهرمان من و فروشگاه -->
 <section id="champion" class="panel">
 <h2>🛡️ گلادیاتور شخصی من و فروشگاه تجهیزات</h2>
 <div class="grid">
@@ -168,7 +148,7 @@ th{color:#f3c679;background:#1a1f2c}
   <input id="myGladName" maxlength="16" value="قهرمان من">
   <div class="grid" style="margin-top:8px">
    <div><label>رنگ زره</label><input type="color" id="myGladColor" value="#f59e0b"></div>
-   <div><label>بودجه شخصی گلادیاتور</label><div class="card" style="margin:0;padding:8px"><b id="myGladGold">500</b> سکه</div></div>
+   <div><label>بودجه شخصی گلادیاتور</label><div class="card" style="margin:0;padding:8px"><b id="myGladGold">600</b> سکه</div></div>
   </div>
   <div class="row" style="margin-top:8px">
    <button class="btn gold" id="saveMyGlad">ذخیره مشخصات</button>
@@ -182,12 +162,7 @@ th{color:#f3c679;background:#1a1f2c}
   <div id="myEquippedSummary" class="small" style="line-height:1.9"></div>
   <hr style="border:0;border-top:1px solid #353b4f;margin:10px 0">
   <label>انتخاب ابیلیتی فعال در نبرد</label>
-  <select id="myAbilitySelect">
-   <option value="none">بدون ابیلیتی ویژه</option>
-   <option value="dash_strike">حمله دش برق‌آسا (جهش سریع و ضربه اضافی)</option>
-   <option value="berserk_rage">خشم مرگبار (افزایش شدید سرعت و آسیب در جان پایین)</option>
-   <option value="shock_aegis">موج شوک سپر (پرتاب موج ضربه‌ای و دفع بهتر)</option>
-  </select>
+  <select id="myAbilitySelect"></select>
   <p class="small" style="margin-top:6px">با برد در لیگ و تورنمنت، سکه بیشتری برای خرید ارتقا و ابیلیتی به دست می‌آوری.</p>
  </div>
 </div>
@@ -202,7 +177,7 @@ th{color:#f3c679;background:#1a1f2c}
 <section id="league" class="panel">
 <h2>🏟️ لیگ گلادیاتورها</h2>
 <div class="grid3">
- <div><label>تعداد تیم‌ها / گلادیاتورها</label><select id="leagueCount"><option>4</option><option value="6" selected>6</option><option>8</option></select></div>
+ <div><label>تعداد گلادیاتورها در لیگ</label><select id="leagueCount"><option>4</option><option value="6" selected>6</option><option>8</option></select></div>
  <div><label>نوع میدان لیگ</label><select id="leagueTerrain">
   <option value="rome">کولوسئوم روم</option>
   <option value="lava">میدان آتش و گدازه</option>
@@ -213,9 +188,12 @@ th{color:#f3c679;background:#1a1f2c}
 </div>
 <div class="row" style="margin-top:10px">
  <button class="btn gold" id="createLeagueBtn">شروع فصل جدید لیگ</button>
- <button class="btn" id="playNextLeagueBtn" disabled>برگزاری بازی بعدی لیگ (ورود به میدان)</button>
+ <button class="btn gold" id="playNextLeagueBtn" disabled>برگزاری مسابقه بعدی لیگ (همین‌جا)</button>
 </div>
 <div id="leagueInfo" class="card">هنوز فصلی از لیگ ساخته نشده است.</div>
+
+<div id="arenaMountLeague"></div>
+
 <div class="card" id="leagueStandingsWrap">
  <h3>📊 جدول رده‌بندی لیگ</h3>
  <div id="leagueStandings">جدولی ثبت نشده است.</div>
@@ -233,10 +211,15 @@ th{color:#f3c679;background:#1a1f2c}
 <div><label>تعداد شرکت‌کنندگان</label><select id="tCount"><option>4</option><option selected>8</option><option>12</option><option>16</option><option>20</option></select></div>
 <div><label>نوع میدان</label><select id="tTerrain"><option value="rome">کولوسئوم روم</option><option value="lava">آتش و گدازه</option><option value="ice">یخی</option><option value="temple">معبد متروکه</option></select></div>
 </div>
-<button class="btn gold" id="createTournament" style="width:100%;margin-top:10px">ساخت تورنمنت جدید</button>
+<div class="row" style="margin-top:10px">
+<button class="btn gold" id="createTournament">ساخت تورنمنت جدید</button>
+<button class="btn gold" id="nextTournament" disabled>شروع مسابقه بعدی تورنمنت (همین‌جا)</button>
+</div>
 <div id="tournamentInfo" class="card">هنوز تورنمنتی ساخته نشده است.</div>
+
+<div id="arenaMountTourney"></div>
+
 <div id="bracket"></div>
-<button class="btn gold" id="nextTournament" style="width:100%;margin-top:10px" disabled>شروع مسابقه بعدی (ورود به میدان)</button>
 </section>
 
 <!-- تب ۵: تاریخچه و آمار -->
@@ -270,10 +253,26 @@ th{color:#f3c679;background:#1a1f2c}
 </section>
 </main>
 
+<!-- قاب مشترک بوم نبرد و زیرنویس که در هر تب دلخواه قرار می‌گیرد -->
+<div id="sharedStageBlock" class="stageShell" style="margin-top:10px">
+ <div class="arenaWrap">
+  <canvas id="arenaCanvas" class="arenaCanvas" width="1100" height="580"></canvas>
+  <div id="overlay" class="overlayBox"><span>آماده شروع نبرد</span></div>
+ </div>
+ <div class="subtitleBox">
+  <span class="subTag">زیرنویس زنده</span>
+  <div id="commentary" class="subMain">گلادیاتورها منتظر فرمان شروع هستند...</div>
+  <div class="subMini">
+   <span id="subPrev1">—</span>
+   <span id="subPrev2">—</span>
+  </div>
+ </div>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 const canvas=$('arenaCanvas'),ctx=canvas.getContext('2d');
-const W=800,C=400,R=365;
+const W=1100,H=580,CX=W/2,CY=H/2,ARENA_RX=495,ARENA_RY=245;
 
 const defaultNames=['مارس','آشیل','لئون','ماکسیموس','اسپارتاکوس','آرس','رومولوس','هکتور','دراکو','تایتان','نرو','کاسیوس','آنتون','بروتوس','آگر','سزار','آلفا','زئوس','آکیلس','وولکان'];
 const defaultColors=['#e74c3c','#3498db','#f1c40f','#2ecc71','#9b59b6','#e67e22','#1abc9c','#ecf0f1','#d35400','#8e44ad','#16a085','#f39c12','#c0392b','#2980b9','#7f8c8d','#d6a2e8','#a3cb38','#12cbc4','#ee5a24','#9980fa'];
@@ -284,31 +283,23 @@ function safeLoad(key,fallback){
 
 let roster=[];
 let myGlad=safeLoad('glad_my_hero',{
- name:'قهرمان من',
- color:'#f59e0b',
- gold:600,
- helmet:'none', // none | crest | horned | crown
- weaponLvl:1,
- armorLvl:1,
- ability:'none',
- unlockedAbilities:['none'],
- wins:0,
- kills:0,
- matches:0
+ name:'قهرمان من',color:'#f59e0b',gold:600,helmet:'none',
+ weaponLvl:1,armorLvl:1,ability:'none',unlockedAbilities:['none'],
+ wins:0,kills:0,matches:0
 });
 
 const SHOP_ITEMS=[
- {id:'helm_crest',cat:'helmet',val:'crest',title:'کلاهخود کاکل‌دار برنزی',desc:'ظاهر باشکوه‌تر + ۵٪ کاهش آسیب ضربات سر',price:180},
+ {id:'helm_crest',cat:'helmet',val:'crest',title:'کلاهخود کاکل‌دار برنزی',desc:'ظاهر باشکوه‌تر + ۵٪ کاهش آسیب',price:180},
  {id:'helm_horned',cat:'helmet',val:'horned',title:'کلاهخود شاخ‌دار آهنین',desc:'کلاهخود جنگی شاخ‌دار + ۱۰٪ کاهش آسیب',price:340},
  {id:'helm_crown',cat:'helmet',val:'crown',title:'تاج نبرد طلایی',desc:'نشان قهرمان بزرگ + ۱۵٪ مقاومت در برابر ضربه',price:550},
  {id:'upg_weapon',cat:'weapon',title:'تیز کردن سلاح (+۱ سطح)',desc:'قدرت ضربه گلادیاتور شخصی را بالاتر می‌برد',price:220},
  {id:'upg_armor',cat:'armor',title:'تقویت زره و سپر (+۱ سطح)',desc:'دوام و شانس دفع ضربه را افزایش می‌دهد',price:220},
- {id:'ab_dash',cat:'ability',ab:'dash_strike',title:'ابیلیتی: حمله دش برق‌آسا',desc:'جهش ناگهانی به سمت حریف و وارد کردن ضربه سریع',price:260},
+ {id:'ab_dash',cat:'ability',ab:'dash_strike',title:'ابیلیتی: حمله دش برق‌آسا',desc:'جهش ناگهانی به سمت حریف و ضربه سریع',price:260},
  {id:'ab_rage',cat:'ability',ab:'berserk_rage',title:'ابیلیتی: خشم مرگبار',desc:'وقتی جان زیر ۳۵٪ بیاید، سرعت و قدرت ضربه جهش پیدا می‌کند',price:300},
  {id:'ab_shock',cat:'ability',ab:'shock_aegis',title:'ابیلیتی: موج شوک سپر',desc:'در برخوردها موج ضربه‌ای می‌فرستد و حریف را پس می‌زند',price:320}
 ];
 
-let fighters=[],running=false,paused=false,raf=0,last=0,simTime=0,shake=0;
+let fighters=[],beasts=[],running=false,paused=false,raf=0,last=0,simTime=0,shake=0,beastSpawned=false;
 let eliminationOrder=[],matchMode='normal',tournament=null,currentMatch=null;
 let league=safeLoad('glad_league',null);
 let currentLeagueMatch=null;
@@ -322,11 +313,20 @@ let settings={sound:true,effects:true,master:60,effect:70,...safeLoad('glad_sett
 let audioCtx=null;
 
 const terrains={
- rome:{bg:'#6d563a',bg2:'#473622',line:'#dcb97e',hazard:'#c85232',label:'کولوسئوم روم'},
- lava:{bg:'#351b17',bg2:'#190c0a',line:'#e57539',hazard:'#ff4500',label:'میدان آتش و گدازه'},
- ice:{bg:'#4d7386',bg2:'#2b4452',line:'#e2f9ff',hazard:'#a8ebff',label:'میدان یخی'},
- temple:{bg:'#4a453b',bg2:'#2b2821',line:'#c9b899',hazard:'#d19b3d',label:'معبد متروکه'}
+ rome:{bg:'#6c5539',bg2:'#43321f',line:'#dcb97e',hazard:'#c85232'},
+ lava:{bg:'#361a16',bg2:'#170a08',line:'#e57539',hazard:'#ff4500'},
+ ice:{bg:'#4c7285',bg2:'#283f4d',line:'#e2f9ff',hazard:'#a8ebff'},
+ temple:{bg:'#49443a',bg2:'#27241d',line:'#c9b899',hazard:'#d19b3d'}
 };
+
+function mountStageTo(targetId){
+ const block=$('sharedStageBlock');
+ const host=$(targetId);
+ if(block&&host&&block.parentElement!==host){
+  host.appendChild(block);
+ }
+ draw();
+}
 
 function loadRoster(){
  const saved=safeLoad('glad_roster',null);
@@ -337,12 +337,8 @@ loadRoster();
 for(let i=2;i<=20;i++)$('fighterCount').add(new Option(i+' گلادیاتور',i));
 $('fighterCount').value=8;
 
-function saveMyGlad(){
- localStorage.setItem('glad_my_hero',JSON.stringify(myGlad));
-}
-function saveFStats(){
- localStorage.setItem('glad_fstats',JSON.stringify(fighterStats));
-}
+function saveMyGlad(){localStorage.setItem('glad_my_hero',JSON.stringify(myGlad))}
+function saveFStats(){localStorage.setItem('glad_fstats',JSON.stringify(fighterStats))}
 function ensureFStat(name){
  if(!fighterStats[name])fighterStats[name]={wins:0,kills:0,matches:0};
  return fighterStats[name];
@@ -350,28 +346,12 @@ function ensureFStat(name){
 
 function getAllContestantEntries(){
  const entries=roster.map((r,i)=>({
-  key:'roster_'+i,
-  rosterIndex:i,
-  isCustom:false,
-  name:r.name,
-  color:r.color,
-  helmet:'none',
-  weaponLvl:1,
-  armorLvl:1,
-  ability:'none',
-  shield:i%2===0
+  key:'roster_'+i,name:r.name,color:r.color,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none',shield:i%2===0,isCustom:false
  }));
  entries.push({
-  key:'my_hero',
-  rosterIndex:-1,
-  isCustom:true,
-  name:myGlad.name||'قهرمان من',
-  color:myGlad.color||'#f59e0b',
-  helmet:myGlad.helmet||'none',
-  weaponLvl:myGlad.weaponLvl||1,
-  armorLvl:myGlad.armorLvl||1,
-  ability:myGlad.ability||'none',
-  shield:true
+  key:'my_hero',name:myGlad.name||'قهرمان من',color:myGlad.color||'#f59e0b',
+  helmet:myGlad.helmet||'none',weaponLvl:myGlad.weaponLvl||1,armorLvl:myGlad.armorLvl||1,
+  ability:myGlad.ability||'none',shield:true,isCustom:true
  });
  return entries;
 }
@@ -380,64 +360,43 @@ function renderMyGladUI(){
  $('myGladName').value=myGlad.name;
  $('myGladColor').value=myGlad.color;
  $('myGladGold').textContent=myGlad.gold;
-
  const helmNames={none:'بدون کلاهخود',crest:'کلاهخود کاکل‌دار برنزی',horned:'کلاهخود شاخ‌دار آهنین',crown:'تاج نبرد طلایی'};
  const abNames={none:'ندارد',dash_strike:'حمله دش برق‌آسا',berserk_rage:'خشم مرگبار',shock_aegis:'موج شوک سپر'};
-
- $('myGladStats').innerHTML=`
-  <div><b>بردها:</b> ${myGlad.wins} | <b>حذف حریفان:</b> ${myGlad.kills} | <b>کل نبردها:</b> ${myGlad.matches}</div>
- `;
+ $('myGladStats').innerHTML=`<div><b>بردها:</b> ${myGlad.wins} | <b>حذف حریفان:</b> ${myGlad.kills} | <b>کل نبردها:</b> ${myGlad.matches}</div>`;
  $('myEquippedSummary').innerHTML=`
   <div>• <b>کلاهخود:</b> ${helmNames[myGlad.helmet]||'بدون کلاهخود'}</div>
   <div>• <b>سطح سلاح:</b> ${myGlad.weaponLvl} | <b>سطح زره:</b> ${myGlad.armorLvl}</div>
-  <div>• <b>ابیلیتی انتخاب‌شده:</b> ${abNames[myGlad.ability]||'ندارد'}</div>
- `;
-
- const sel=$('myAbilitySelect');
- sel.innerHTML='';
- const allAbs=[
+  <div>• <b>ابیلیتی انتخاب‌شده:</b> ${abNames[myGlad.ability]||'ندارد'}</div>`;
+ const sel=$('myAbilitySelect');sel.innerHTML='';
+ [
   {v:'none',t:'بدون ابیلیتی ویژه'},
   {v:'dash_strike',t:'حمله دش برق‌آسا'},
   {v:'berserk_rage',t:'خشم مرگبار'},
   {v:'shock_aegis',t:'موج شوک سپر'}
- ];
- allAbs.forEach(a=>{
+ ].forEach(a=>{
   const owned=myGlad.unlockedAbilities.includes(a.v);
   const opt=new Option(owned?a.t:a.t+' (خرید از فروشگاه)',a.v);
-  opt.disabled=!owned;
-  sel.add(opt);
+  opt.disabled=!owned;sel.add(opt);
  });
  sel.value=myGlad.unlockedAbilities.includes(myGlad.ability)?myGlad.ability:'none';
 
  $('shopList').innerHTML='';
  SHOP_ITEMS.forEach(item=>{
-  let owned=false;
-  if(item.cat==='helmet')owned=myGlad.helmet===item.val;
-  if(item.cat==='ability')owned=myGlad.unlockedAbilities.includes(item.ab);
-
+  let owned=(item.cat==='helmet'&&myGlad.helmet===item.val)||(item.cat==='ability'&&myGlad.unlockedAbilities.includes(item.ab));
   const row=document.createElement('div');row.className='shopItem';
-  row.innerHTML=`
-   <div>
-    <b>${esc(item.title)}</b> <span class="badge">${item.price} سکه</span>
-    <div class="small" style="margin-top:3px">${esc(item.desc)}</div>
-   </div>
-   <button class="btn ${owned?'':'gold'}" ${owned||myGlad.gold<item.price?'disabled':''}>${owned?'فعال / خریداری‌شده':'خرید'}</button>
-  `;
+  row.innerHTML=`<div><b>${esc(item.title)}</b> <span class="badge">${item.price} سکه</span><div class="small" style="margin-top:3px">${esc(item.desc)}</div></div>
+   <button class="btn ${owned?'':'gold'}" ${owned||myGlad.gold<item.price?'disabled':''}>${owned?'فعال / خریداری‌شده':'خرید'}</button>`;
   row.querySelector('button').onclick=()=>{
    if(myGlad.gold<item.price)return;
    myGlad.gold-=item.price;
-   if(item.cat==='helmet'){
-    myGlad.helmet=item.val;
-   }else if(item.cat==='weapon'){
-    myGlad.weaponLvl=(myGlad.weaponLvl||1)+1;
-   }else if(item.cat==='armor'){
-    myGlad.armorLvl=(myGlad.armorLvl||1)+1;
-   }else if(item.cat==='ability'){
+   if(item.cat==='helmet')myGlad.helmet=item.val;
+   else if(item.cat==='weapon')myGlad.weaponLvl=(myGlad.weaponLvl||1)+1;
+   else if(item.cat==='armor')myGlad.armorLvl=(myGlad.armorLvl||1)+1;
+   else if(item.cat==='ability'){
     if(!myGlad.unlockedAbilities.includes(item.ab))myGlad.unlockedAbilities.push(item.ab);
     myGlad.ability=item.ab;
    }
-   saveMyGlad();
-   renderMyGladUI();
+   saveMyGlad();renderMyGladUI();
    if(!running)idleScene();
    log('🛒 «'+item.title+'» برای '+myGlad.name+' خریداری شد!');
   };
@@ -448,50 +407,25 @@ function renderMyGladUI(){
 $('saveMyGlad').onclick=()=>{
  myGlad.name=$('myGladName').value.trim()||'قهرمان من';
  myGlad.color=$('myGladColor').value;
- saveMyGlad();
- renderMyGladUI();
- renderBetPlayers();
+ saveMyGlad();renderMyGladUI();renderBetPlayers();
  if(!running)idleScene();
  log('مشخصات گلادیاتور شخصی «'+myGlad.name+'» ذخیره شد.');
 };
-$('addGladGold').onclick=()=>{
- myGlad.gold+=300;
- saveMyGlad();
- renderMyGladUI();
- log('۳۰۰ سکه تمرینی به گلادیاتور شخصی اضافه شد.');
-};
+$('addGladGold').onclick=()=>{myGlad.gold+=300;saveMyGlad();renderMyGladUI()};
 $('myAbilitySelect').onchange=e=>{
- if(myGlad.unlockedAbilities.includes(e.target.value)){
-  myGlad.ability=e.target.value;
-  saveMyGlad();
-  renderMyGladUI();
- }
+ if(myGlad.unlockedAbilities.includes(e.target.value)){myGlad.ability=e.target.value;saveMyGlad();renderMyGladUI()}
 };
 
 function tab(id){
  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
- if(id==='arena')draw();
- if(id==='champion')renderMyGladUI();
- if(id==='league')renderLeague();
+ if(id==='arena')mountStageTo('arenaMountNormal');
+ else if(id==='league'){mountStageTo('arenaMountLeague');renderLeague()}
+ else if(id==='tournament'){mountStageTo('arenaMountTourney');renderBracket()}
+ else if(id==='champion')renderMyGladUI();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-$('backToTourneyBtn').onclick=()=>tab('tournament');
-$('backToLeagueBtn').onclick=()=>tab('league');
-
-function syncBanners(){
- const tActive=running&&matchMode==='tournament'&&currentMatch;
- $('tourneyBanner').classList.toggle('hidden',!tActive);
- if(tActive){
-  $('tourneyBannerText').textContent=`تورنمنت — مرحله ${currentMatch.r+1}: ${currentMatch.pairNames[0]} ⚔️ ${currentMatch.pairNames[1]}`;
- }
- const lActive=running&&matchMode==='league'&&currentLeagueMatch;
- $('leagueBanner').classList.toggle('hidden',!lActive);
- if(lActive){
-  $('leagueBannerText').textContent=`لیگ — هفته ${currentLeagueMatch.round}: ${currentLeagueMatch.aName} ⚔️ ${currentLeagueMatch.bName}`;
- }
-}
 
 function pushSubtitle(msg){
  $('commentary').textContent=msg;
@@ -507,11 +441,27 @@ function log(msg){
  while($('log').children.length>80)$('log').lastChild.remove();
  pushSubtitle(msg);
 }
-
 function sayStatus(s){$('status').textContent=s}
 function random(a,b){return a+Math.random()*(b-a)}
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function insideArena(x,y,pad=24){
+ const rx=Math.max(60,ARENA_RX-pad),ry=Math.max(40,ARENA_RY-pad);
+ return ((x-CX)*(x-CX))/(rx*rx)+((y-CY)*(y-CY))/(ry*ry)<=1;
+}
+
+function clampToArena(f,pad=24){
+ const rx=Math.max(60,ARENA_RX-pad),ry=Math.max(40,ARENA_RY-pad);
+ const nx=(f.x-CX)/rx,ny=(f.y-CY)/ry;
+ const d=Math.hypot(nx,ny);
+ if(d>1){
+  f.x=CX+(nx/d)*rx;
+  f.y=CY+(ny/d)*ry;
+  f.vx-=(nx/d)*1.6;
+  f.vy-=(ny/d)*1.6;
+ }
+}
 
 function sound(freq=220,dur=.07,type='triangle'){
  if(!settings.sound||settings.master<=0)return;
@@ -522,9 +472,7 @@ function sound(freq=220,dur=.07,type='triangle'){
   o.type=type;o.frequency.value=freq;
   g.gain.value=(settings.master/100)*.045;
   o.connect(g);g.connect(audioCtx.destination);
-  o.start();
-  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
-  o.stop(audioCtx.currentTime+dur);
+  o.start();o.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.stop(audioCtx.currentTime+dur);
  }catch(e){}
 }
 
@@ -551,18 +499,8 @@ function renderRoster(){
   $('roster').append(d);
  });
 }
-$('saveRoster').onclick=()=>{
- localStorage.setItem('glad_roster',JSON.stringify(roster));
- renderBetPlayers();
- if(!running)idleScene();
- log('فهرست گلادیاتورها ذخیره شد.');
-};
-$('resetRoster').onclick=()=>{
- localStorage.removeItem('glad_roster');
- loadRoster();renderRoster();renderBetPlayers();
- if(!running)idleScene();
- log('نام و رنگ گلادیاتورها به حالت پیش‌فرض برگشت.');
-};
+$('saveRoster').onclick=()=>{localStorage.setItem('glad_roster',JSON.stringify(roster));renderBetPlayers();if(!running)idleScene();log('فهرست گلادیاتورها ذخیره شد.')};
+$('resetRoster').onclick=()=>{localStorage.removeItem('glad_roster');loadRoster();renderRoster();renderBetPlayers();if(!running)idleScene();log('فهرست به پیش‌فرض برگشت.')};
 renderRoster();
 
 function wallet(i){if(typeof wallets[i]!=='number'||isNaN(wallets[i]))wallets[i]=1000;return wallets[i]}
@@ -573,15 +511,7 @@ function getContestantsForMode(){
  if(matchMode==='league'&&currentLeagueMatch)return currentLeagueMatch.contestants;
  const n=+$('fighterCount').value;
  return roster.slice(0,n).map((r,i)=>({
-  key:'roster_'+i,
-  name:r.name,
-  color:r.color,
-  helmet:'none',
-  weaponLvl:1,
-  armorLvl:1,
-  ability:'none',
-  shield:i%2===0,
-  isCustom:false
+  key:'roster_'+i,name:r.name,color:r.color,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none',shield:i%2===0,isCustom:false
  }));
 }
 
@@ -618,19 +548,17 @@ function renderBetPlayers(){
   $('players').append(d);
 
   [1,2,3].forEach((k,idx)=>{
-   const s=$(`pick${k}_${i}`);
-   s.innerHTML='';
+   const s=$(`pick${k}_${i}`);s.innerHTML='';
    pool.forEach((c,pIdx)=>s.add(new Option(c.name,pIdx)));
    if(pool.length>idx)s.selectedIndex=idx;
   });
 
   $(`recharge${i}`).onclick=()=>{
-   if(betLocked){log('در زمان قفل بودن شرط‌ها نمی‌توان موجودی را تغییر داد.');return}
+   if(betLocked)return;
    wallets[i]=wallet(i)+1000;saveWallets();$(`wallet${i}`).textContent=wallets[i];
    log('۱۰۰۰ سکه به کیف پول '+$(`pname${i}`).value+' اضافه شد.');
   };
   $(`pname${i}`).onchange=()=>localStorage.setItem('glad_pname'+i,$(`pname${i}`).value.trim()||defaultPName);
-
   const stakeInput=$(`stake${i}`);
   d.querySelectorAll('.chip').forEach(ch=>{
    ch.onclick=()=>{
@@ -646,7 +574,6 @@ function renderBetPlayers(){
  if(matchMode==='tournament'||matchMode==='league')setBetMode('duel',pool);
  else setBetMode('normal',pool);
 }
-
 $('humanCount').onchange=renderBetPlayers;
 renderBetPlayers();
 
@@ -654,13 +581,8 @@ function setBetControlsDisabled(disabled){
  const count=+$('humanCount').value;
  $('humanCount').disabled=disabled;
  for(let i=0;i<count;i++){
-  $(`pname${i}`).disabled=disabled;
-  $(`stake${i}`).disabled=disabled;
-  $(`recharge${i}`).disabled=disabled;
-  [1,2,3].forEach(k=>{
-   const s=$(`pick${k}_${i}`);
-   s.disabled=disabled||((matchMode==='tournament'||matchMode==='league')&&k>1);
-  });
+  $(`pname${i}`).disabled=disabled;$(`stake${i}`).disabled=disabled;$(`recharge${i}`).disabled=disabled;
+  [1,2,3].forEach(k=>{$(`pick${k}_${i}`).disabled=disabled||((matchMode==='tournament'||matchMode==='league')&&k>1)});
  }
 }
 
@@ -668,15 +590,12 @@ function setBetMode(mode,pool){
  const count=+$('humanCount').value;
  for(let i=0;i<count;i++){
   [1,2,3].forEach((k,idx)=>{
-   const s=$(`pick${k}_${i}`);
-   s.innerHTML='';
+   const s=$(`pick${k}_${i}`);s.innerHTML='';
    pool.forEach((c,pIdx)=>s.add(new Option(c.name,pIdx)));
    if(pool.length>idx)s.selectedIndex=idx;
    s.disabled=betLocked||(mode==='duel'&&k>1);
   });
-  $(`betmsg${i}`).textContent=mode==='duel'
-   ?'فقط برنده این مسابقه را پیش‌بینی کن (ضریب ۲×).'
-   :'جایگاه اول، دوم و سوم را پیش‌بینی کن.';
+  $(`betmsg${i}`).textContent=mode==='duel'?'فقط برنده این مسابقه را پیش‌بینی کن (ضریب ۲×).':'جایگاه اول، دوم و سوم را پیش‌بینی کن.';
  }
 }
 
@@ -687,9 +606,7 @@ function lockBets(mode,pool){
  for(let i=0;i<count;i++){
   const stake=Math.max(0,Math.floor(+$(`stake${i}`).value||0));
   const picks=[+$(`pick1_${i}`).value,+$(`pick2_${i}`).value,+$(`pick3_${i}`).value];
-  const valid=isDuel
-   ?picks[0]>=0&&picks[0]<pool.length
-   :(picks[0]!==picks[1]&&(pool.length<3||(picks[2]!==picks[0]&&picks[2]!==picks[1])));
+  const valid=isDuel?picks[0]>=0&&picks[0]<pool.length:(picks[0]!==picks[1]&&(pool.length<3||(picks[2]!==picks[0]&&picks[2]!==picks[1])));
   const amount=Math.min(stake,wallet(i));
   if(amount>0&&valid){
    wallets[i]-=amount;
@@ -700,8 +617,7 @@ function lockBets(mode,pool){
   }
   $(`wallet${i}`).textContent=wallets[i];
  }
- saveWallets();
- setBetControlsDisabled(true);
+ saveWallets();setBetControlsDisabled(true);
 }
 
 function refundBets(){
@@ -715,16 +631,12 @@ function settleBets(rankedIndices,mode){
  if(!betLocked)return;
  const isDuel=mode==='tournament'||mode==='league';
  lockedBets.forEach(b=>{
-  let correct=0;
-  if(isDuel){correct=b.picks[0]===rankedIndices[0]?1:0}
-  else{
-   for(let k=0;k<Math.min(3,rankedIndices.length);k++)if(b.picks[k]===rankedIndices[k])correct++;
-  }
-  const multiplier=isDuel?(correct?2:0):correct===3?12:correct===2?3:correct===1?1.5:0;
-  const prize=Math.floor(b.amount*multiplier);
+  let correct=isDuel?(b.picks[0]===rankedIndices[0]?1:0):[0,1,2].reduce((acc,k)=>acc+(k<rankedIndices.length&&b.picks[k]===rankedIndices[k]?1:0),0);
+  const mult=isDuel?(correct?2:0):correct===3?12:correct===2?3:correct===1?1.5:0;
+  const prize=Math.floor(b.amount*mult);
   wallets[b.i]+=prize;
   $(`betmsg${b.i}`).innerHTML=prize
-   ?`<span class="good">🎉 ${esc(b.name)} برنده شد! +${prize} سکه (${multiplier}×)</span>`
+   ?`<span class="good">🎉 ${esc(b.name)} برنده شد! +${prize} سکه (${mult}×)</span>`
    :`<span class="bad">❌ ${esc(b.name)} باخت (-${b.amount} سکه)</span>`;
   $(`wallet${b.i}`).textContent=wallets[b.i];
  });
@@ -734,35 +646,21 @@ function settleBets(rankedIndices,mode){
 function createFighters(pool){
  fighters=pool.map((c,idx)=>{
   const angle=(idx/pool.length)*Math.PI*2+random(-.2,.2);
-  const rad=pool.length===2?165:R*.64;
+  const rx=pool.length===2?250:ARENA_RX*.65;
+  const ry=pool.length===2?115:ARENA_RY*.65;
   return {
-   idx,
-   key:c.key,
-   isCustom:!!c.isCustom,
-   x:C+Math.cos(angle)*rad,
-   y:C+Math.sin(angle)*rad,
-   vx:0,vy:0,
-   hp:100,max:100,
-   alive:true,
-   color:c.color,
-   name:c.name,
-   helmet:c.helmet||'none',
-   weaponLvl:c.weaponLvl||1,
-   armorLvl:c.armorLvl||1,
-   ability:c.ability||'none',
-   shield:!!c.shield,
-   angle:angle+Math.PI,
-   cool:random(16,35),
-   dashCool:random(55,115),
-   dashTimer:0,
-   stun:0,
-   target:null,
-   think:random(14,42),
-   attack:0,
-   flash:0,
-   kills:0
+   idx,key:c.key,isCustom:!!c.isCustom,
+   x:CX+Math.cos(angle)*rx,y:CY+Math.sin(angle)*ry,
+   vx:0,vy:0,hp:100,max:100,alive:true,
+   color:c.color,name:c.name,helmet:c.helmet||'none',
+   weaponLvl:c.weaponLvl||1,armorLvl:c.armorLvl||1,ability:c.ability||'none',
+   shield:!!c.shield,angle:angle+Math.PI,
+   cool:random(16,35),dashCool:random(55,115),dashTimer:0,
+   fearTimer:0,stun:0,target:null,think:random(14,42),
+   attack:0,flash:0,kills:0
   };
  });
+ beasts=[];beastSpawned=false;
  eliminationOrder=[];particles=[];shockwaves=[];orbs=[];floorMarks=[];subHistory=[];
  simTime=0;shake=0;
  $('result').textContent='نبرد در جریان است...';
@@ -780,8 +678,8 @@ function startFight(pool,mode='normal'){
  $('pauseBtn').textContent='توقف';
  sayStatus('نبرد در جریان');
  $('aliveCount').textContent=fighters.length;
- syncBanners();
- log('دروازه‌های میدان باز شدند! نبرد تا آخرین گلادیاتور آغاز شد!');
+ $('beastCount').textContent='0';
+ log('دروازه‌ها باز شدند! گلادیاتورها به وسط میدان هجوم بردند!');
  sound(320,.15,'triangle');
  last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
@@ -804,19 +702,38 @@ $('pauseBtn').onclick=()=>{
 
 $('resetBtn').onclick=()=>{
  if(running){running=false;cancelAnimationFrame(raf);refundBets()}
- if(matchMode==='tournament'&&currentMatch){
-  currentMatch=null;matchMode='normal';$('nextTournament').disabled=false;
- }
- if(matchMode==='league'&&currentLeagueMatch){
-  currentLeagueMatch=null;matchMode='normal';$('playNextLeagueBtn').disabled=false;
- }
- syncBanners();
- fighters=[];particles=[];shockwaves=[];orbs=[];floorMarks=[];
+ if(matchMode==='tournament'&&currentMatch){currentMatch=null;matchMode='normal';$('nextTournament').disabled=false}
+ if(matchMode==='league'&&currentLeagueMatch){currentLeagueMatch=null;matchMode='normal';$('playNextLeagueBtn').disabled=false}
+ fighters=[];beasts=[];particles=[];shockwaves=[];orbs=[];floorMarks=[];
  draw();
  $('overlay').classList.remove('hidden');$('overlay').innerHTML='<span>آماده شروع نبرد</span>';
- sayStatus('آماده نبرد');$('aliveCount').textContent='0';$('orbCount').textContent='0';
+ sayStatus('آماده نبرد');$('aliveCount').textContent='0';$('beastCount').textContent='0';$('orbCount').textContent='0';
  $('result').textContent='مسابقه بازنشانی شد.';
 };
+
+function spawnWildBeast(){
+ if(beastSpawned)return;
+ beastSpawned=true;
+ const kind=Math.random()<.5?'lion':'panther';
+ const title=kind==='lion'?'شیر خشمگین':'پلنگ سیاه';
+ const edgeAngle=random(0,Math.PI*2);
+ beasts.push({
+  kind,title,
+  x:CX+Math.cos(edgeAngle)*(ARENA_RX*.72),
+  y:CY+Math.sin(edgeAngle)*(ARENA_RY*.72),
+  vx:0,vy:0,hp:130,max:130,alive:true,
+  angle:edgeAngle+Math.PI,cool:25,pounceCool:75,flash:0
+ });
+ addShockwave(beasts[0].x,beasts[0].y,kind==='lion'?'#f59e0b':'#a855f7',70);
+ addShake(7);
+ sound(110,.32,'sawtooth');
+ log('🦁⚠️ یک '+title+' ناگهان وارد میدان شد و به سمت مبارزان خیز برداشت!');
+ fighters.forEach(f=>{
+  if(f.alive&&Math.random()<.45){
+   f.fearTimer=Math.max(f.fearTimer,48);
+  }
+ });
+}
 
 function nearestEnemy(f){
  let best=null,bd=Infinity;
@@ -829,68 +746,45 @@ function nearestEnemy(f){
 }
 
 function chooseTarget(f){
- const nearby=fighters.filter(e=>e!==f&&e.alive&&distance(f,e)<270);
+ const nearby=fighters.filter(e=>e!==f&&e.alive&&distance(f,e)<290);
  if(nearby.length&&Math.random()<.62)return nearby[Math.floor(Math.random()*nearby.length)];
  return nearestEnemy(f);
 }
 
 function addParticle(x,y,color,n=6){
  if(!settings.effects)return;
- const mult=settings.effect/70;
- const count=Math.max(1,Math.round(n*mult));
- for(let i=0;i<count;i++){
-  particles.push({x,y,vx:random(-4,4),vy:random(-4,4),life:random(14,32),color,r:random(2,4.8)});
- }
+ const count=Math.max(1,Math.round(n*(settings.effect/70)));
+ for(let i=0;i<count;i++)particles.push({x,y,vx:random(-4,4),vy:random(-4,4),life:random(14,32),color,r:random(2,4.8)});
 }
-
 function addShockwave(x,y,color,maxR=42){
  if(!settings.effects)return;
  shockwaves.push({x,y,r:7,maxR,color,life:1});
 }
-
 function addFloorMark(x,y,color,r=6){
  if(!settings.effects)return;
  floorMarks.push({x,y,color,r});
- if(floorMarks.length>260)floorMarks.shift();
+ if(floorMarks.length>280)floorMarks.shift();
 }
-
 function addShake(amt){
  if(!settings.effects)return;
- shake=Math.min(12,shake+amt*(settings.effect/70));
+ shake=Math.min(13,shake+amt*(settings.effect/70));
 }
 
 function spawnOrb(){
  if(orbs.length>=3)return;
- const types=[
-  {type:'heal',color:'#4ade80',label:'شفا'},
-  {type:'fury',color:'#fb923c',label:'خشم'},
-  {type:'nova',color:'#38bdf8',label:'شوک'}
- ];
+ const types=[{type:'heal',color:'#4ade80',label:'شفا'},{type:'fury',color:'#fb923c',label:'خشم'},{type:'nova',color:'#38bdf8',label:'شوک'}];
  const t=types[Math.floor(Math.random()*types.length)];
- const ang=random(0,Math.PI*2),rad=random(30,R-75);
- orbs.push({x:C+Math.cos(ang)*rad,y:C+Math.sin(ang)*rad,...t,pulse:0});
+ const ang=random(0,Math.PI*2),radX=random(40,ARENA_RX-90),radY=random(25,ARENA_RY-55);
+ orbs.push({x:CX+Math.cos(ang)*radX,y:CY+Math.sin(ang)*radY,...t,pulse:0});
  log('✨ گوی «'+t.label+'» در میدان ظاهر شد!');
 }
 
 function applyOrb(f,orb){
- if(orb.type==='heal'){
-  f.hp=Math.min(f.max,f.hp+22);
-  addShockwave(f.x,f.y,'#4ade80',38);
-  log('💚 '+f.name+' گوی شفا را برداشت و جانش ترمیم شد!');
- }else if(orb.type==='fury'){
-  f.weaponLvl+=1;
-  addShockwave(f.x,f.y,'#fb923c',42);
-  log('🔥 '+f.name+' گوی خشم را گرفت و ضرباتش مرگبارتر شد!');
- }else if(orb.type==='nova'){
-  addShockwave(f.x,f.y,'#38bdf8',75);
-  addShake(5);
-  fighters.forEach(e=>{
-   if(e!==f&&e.alive&&distance(f,e)<95){
-    e.hp-=12;e.flash=7;
-    const a=Math.atan2(e.y-f.y,e.x-f.x);
-    e.vx+=Math.cos(a)*6;e.vy+=Math.sin(a)*6;
-   }
-  });
+ if(orb.type==='heal'){f.hp=Math.min(f.max,f.hp+22);addShockwave(f.x,f.y,'#4ade80',38);log('💚 '+f.name+' گوی شفا را برداشت!')}
+ else if(orb.type==='fury'){f.weaponLvl+=1;addShockwave(f.x,f.y,'#fb923c',42);log('🔥 '+f.name+' گوی خشم را گرفت و ضرباتش قوی‌تر شد!')}
+ else{
+  addShockwave(f.x,f.y,'#38bdf8',75);addShake(5);
+  fighters.forEach(e=>{if(e!==f&&e.alive&&distance(f,e)<105){e.hp-=12;e.flash=7;const a=Math.atan2(e.y-f.y,e.x-f.x);e.vx+=Math.cos(a)*6;e.vy+=Math.sin(a)*6}});
   log('⚡ '+f.name+' موج شوک میدان را فعال کرد!');
  }
  sound(640,.14,'sine');
@@ -903,30 +797,22 @@ function getArmorReduction(f){
 }
 
 function damage(attacker,target){
- if(!target||!target.alive)return;
- if(distance(attacker,target)>46)return;
-
+ if(!target||!target.alive||distance(attacker,target)>50)return;
  const isRaging=attacker.ability==='berserk_rage'&&attacker.hp<35;
  const crit=Math.random()<(isRaging?.34:.18);
  const blocked=target.shield&&Math.random()<.22;
  const wMult=1+(attacker.weaponLvl-1)*.14+(isRaging?.35:0);
- const aRed=getArmorReduction(target);
+ const dmg=random(8,14)*wMult*(crit?1.45:1)*(blocked?.65:1)*(1-getArmorReduction(target));
+ target.hp-=dmg;target.stun=blocked?4:8;target.flash=7;attacker.attack=14;
 
- let dmg=random(8,14)*wMult*(crit?1.45:1)*(blocked?.65:1)*(1-aRed);
- target.hp-=dmg;
- target.stun=blocked?4:8;
- target.flash=7;
- attacker.attack=14;
-
- const a=Math.atan2(target.y-attacker.y,target.x-attacker.x);
- target.vx+=Math.cos(a)*(blocked?2.4:4.4);
- target.vy+=Math.sin(a)*(blocked?2.4:4.4);
-
- if(attacker.ability==='shock_aegis'&&Math.random()<.35){
-  addShockwave(target.x,target.y,'#38bdf8',40);
-  target.vx+=Math.cos(a)*3.5;target.vy+=Math.sin(a)*3.5;
+ if(target.hp>0&&target.hp<32&&target.fearTimer<=0&&Math.random()<.24){
+  target.fearTimer=55;
+  log('😨 '+target.name+' ترسید و برای فرار عقب کشید!');
  }
 
+ const a=Math.atan2(target.y-attacker.y,target.x-attacker.x);
+ target.vx+=Math.cos(a)*(blocked?2.4:4.5);target.vy+=Math.sin(a)*(blocked?2.4:4.5);
+ if(attacker.ability==='shock_aegis'&&Math.random()<.35){addShockwave(target.x,target.y,'#38bdf8',40);target.vx+=Math.cos(a)*3.5;target.vy+=Math.sin(a)*3.5}
  addParticle(target.x,target.y,crit?'#ff5e3a':'#ffe394',crit?14:8);
  addFloorMark(target.x,target.y,crit?'#ff5e3a44':'#00000033',crit?7:4.5);
  if(crit){addShockwave(target.x,target.y,'#ff7847',38);addShake(3)}
@@ -937,8 +823,7 @@ function damage(attacker,target){
   attacker.kills=(attacker.kills||0)+1;
   addShockwave(target.x,target.y,target.color,56);
   addFloorMark(target.x,target.y,target.color+'44',11);
-  addParticle(target.x,target.y,'#ff5533',24);
-  addShake(6);
+  addParticle(target.x,target.y,'#ff5533',24);addShake(6);
   sound(72,.28,'sawtooth');
   log((crit?'💥 ضربه مرگبار ':'⚔️ ')+attacker.name+' باعث حذف '+target.name+' شد!');
  }else if(crit){
@@ -946,95 +831,129 @@ function damage(attacker,target){
  }
 }
 
+function updateBeasts(dt){
+ beasts.forEach(b=>{
+  if(!b.alive)return;
+  b.cool-=dt;b.pounceCool-=dt;b.flash=Math.max(0,b.flash-dt);
+  const aliveF=fighters.filter(f=>f.alive);
+  if(!aliveF.length)return;
+  let target=aliveF[0],bestD=Infinity;
+  aliveF.forEach(f=>{const d=distance(b,f);if(d<bestD){bestD=d;target=f}});
+  const ang=Math.atan2(target.y-b.y,target.x-b.x);
+  const baseSpd=b.kind==='panther'?2.55:2.15;
+  if(b.pounceCool<=0&&bestD<220){
+   b.pounceCool=95;
+   b.vx=Math.cos(ang)*6.6;b.vy=Math.sin(ang)*6.6;
+   addParticle(b.x,b.y,b.kind==='lion'?'#fbbf24':'#c084fc',8);
+  }else{
+   b.vx=b.vx*.85+Math.cos(ang)*baseSpd*.15;
+   b.vy=b.vy*.85+Math.sin(ang)*baseSpd*.15;
+  }
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  b.angle=Math.atan2(b.vy,b.vx);
+  clampToArena(b,26);
+
+  if(bestD<44&&b.cool<=0){
+   b.cool=26;
+   const dmg=b.kind==='lion'?14:11;
+   target.hp-=dmg;target.flash=8;target.fearTimer=Math.max(target.fearTimer,40);
+   target.vx+=Math.cos(ang)*5.2;target.vy+=Math.sin(ang)*5.2;
+   addParticle(target.x,target.y,'#ff4d4d',12);addShake(4);
+   sound(125,.09,'sawtooth');
+   if(target.hp<=0){
+    target.hp=0;target.alive=false;eliminationOrder.push(target.idx);
+    addShockwave(target.x,target.y,'#ef4444',54);
+    log('🐾 '+b.title+'، '+target.name+' را از پای درآورد!');
+   }
+  }
+ });
+}
+
 function updateFighter(f,dt){
  if(!f.alive)return;
  f.cool-=dt;f.think-=dt;f.dashCool-=dt;
+ f.fearTimer=Math.max(0,f.fearTimer-dt);
  f.dashTimer=Math.max(0,f.dashTimer-dt);
  f.stun=Math.max(0,f.stun-dt);
  f.flash=Math.max(0,f.flash-dt);
  f.attack=Math.max(0,f.attack-dt);
 
- if(f.think<=0||!f.target||!f.target.alive){
-  f.target=chooseTarget(f);f.think=random(16,46);
- }
- let tx=C,ty=C;
+ if(f.think<=0||!f.target||!f.target.alive){f.target=chooseTarget(f);f.think=random(16,46)}
+ let tx=CX,ty=CY;
  if(f.target&&f.target.alive){tx=f.target.x;ty=f.target.y}
  const dx=tx-f.x,dy=ty-f.y,dist=Math.hypot(dx,dy)||1;
- const desired=Math.atan2(dy,dx);
+ let desired=Math.atan2(dy,dx);
+
+ const threatBeast=beasts.find(b=>b.alive&&distance(f,b)<185);
+ if(threatBeast){
+  desired=Math.atan2(f.y-threatBeast.y,f.x-threatBeast.x);
+  f.fearTimer=Math.max(f.fearTimer,24);
+ }else if(f.fearTimer>0){
+  desired+=Math.PI;
+ }
+
  const terrain=$('terrain').value;
  const isRaging=f.ability==='berserk_rage'&&f.hp<35;
 
- if(f.dashCool<=0&&f.dashTimer<=0&&dist>65&&dist<240){
+ if(f.dashCool<=0&&f.dashTimer<=0&&((dist>70&&dist<260&&f.fearTimer<=0)||f.fearTimer>25)){
   f.dashTimer=9;
   f.dashCool=f.ability==='dash_strike'?65:105;
-  const dashSpd=f.ability==='dash_strike'?6.8:5.2;
-  f.vx=Math.cos(desired)*dashSpd;
-  f.vy=Math.sin(desired)*dashSpd;
-  addParticle(f.x,f.y,f.color,6);
-  sound(380,.08,'sine');
+  const dashSpd=f.ability==='dash_strike'?7.0:5.4;
+  f.vx=Math.cos(desired)*dashSpd;f.vy=Math.sin(desired)*dashSpd;
+  addParticle(f.x,f.y,f.color,6);sound(380,.08,'sine');
  }
 
  const strafe=Math.sin((simTime*.06)+f.idx*2.7)*.8;
- let speed=(terrain==='ice'?1.55:1.95)*(isRaging?1.32:1);
+ let speed=(terrain==='ice'?1.65:2.05)*(isRaging?1.32:1)*(f.fearTimer>0?1.22:1);
  if(f.stun>0)speed*=.25;
 
  let vx=Math.cos(desired)*speed+Math.cos(desired+Math.PI/2)*strafe*.95;
  let vy=Math.sin(desired)*speed+Math.sin(desired+Math.PI/2)*strafe*.95;
- if(dist<48&&Math.random()<.03){vx*=-.75;vy*=-.75}
+ if(dist<50&&f.fearTimer<=0&&Math.random()<.03){vx*=-.75;vy*=-.75}
 
  const blend=f.dashTimer>0?.35:(terrain==='ice'?.07:.18);
- f.vx=f.vx*(1-blend)+vx*blend;
- f.vy=f.vy*(1-blend)+vy*blend;
+ f.vx=f.vx*(1-blend)+vx*blend;f.vy=f.vy*(1-blend)+vy*blend;
  f.x+=f.vx*dt;f.y+=f.vy*dt;
  f.angle=Math.atan2(f.vy,f.vx);
 
  if(Math.random()<.16*dt)addFloorMark(f.x,f.y,'#0000001e',2.5);
-
- const ox=f.x-C,oy=f.y-C,rr=Math.hypot(ox,oy);
- if(rr>R-22){
-  f.x=C+ox/rr*(R-22);f.y=C+oy/rr*(R-22);
-  f.vx-=ox/rr*1.7;f.vy-=oy/rr*1.7;
- }
+ clampToArena(f,24);
 
  for(let i=orbs.length-1;i>=0;i--){
-  if(Math.hypot(f.x-orbs[i].x,f.y-orbs[i].y)<26){
-   applyOrb(f,orbs[i]);
-   orbs.splice(i,1);
-  }
+  if(Math.hypot(f.x-orbs[i].x,f.y-orbs[i].y)<28){applyOrb(f,orbs[i]);orbs.splice(i,1)}
  }
 
- if(f.target&&f.target.alive&&dist<46&&f.cool<=0&&Math.random()<.15*dt){
-  damage(f,f.target);
-  f.cool=random(17,34);
+ if(f.fearTimer<=0&&f.target&&f.target.alive&&dist<48&&f.cool<=0&&Math.random()<.15*dt){
+  damage(f,f.target);f.cool=random(17,34);
  }
 
  if(Math.random()<.0016*dt){
-  if(terrain==='lava'&&Math.random()<.7){
-   f.hp-=3.5;addParticle(f.x,f.y,'#ff5722',5);
-  }else if(terrain==='temple'&&Math.random()<.45){
-   f.hp-=2.5;addParticle(f.x,f.y,'#d4a24c',4);
-  }else if(terrain==='ice'&&Math.random()<.35){
-   f.vx+=random(-2.4,2.4);f.vy+=random(-2.4,2.4);
-  }
+  if(terrain==='lava'&&Math.random()<.7){f.hp-=3.5;addParticle(f.x,f.y,'#ff5722',5)}
+  else if(terrain==='temple'&&Math.random()<.45){f.hp-=2.5;addParticle(f.x,f.y,'#d4a24c',4)}
+  else if(terrain==='ice'&&Math.random()<.35){f.vx+=random(-2.4,2.4);f.vy+=random(-2.4,2.4)}
  }
 }
 
 function update(dt){
  simTime+=dt;
  shake=Math.max(0,shake-dt*.65);
+ if(!beastSpawned&&simTime>130&&fighters.filter(f=>f.alive).length>=2&&Math.random()<.012*dt){
+  spawnWildBeast();
+ }
  if(Math.random()<.0055*dt)spawnOrb();
 
  const alive=fighters.filter(f=>f.alive);
  for(let i=0;i<alive.length;i++){
   for(let j=i+1;j<alive.length;j++){
    const a=alive[i],b=alive[j],d=distance(a,b);
-   if(d>0&&d<27){
-    const push=(27-d)*.042,dx=(b.x-a.x)/d,dy=(b.y-a.y)/d;
+   if(d>0&&d<28){
+    const push=(28-d)*.042,dx=(b.x-a.x)/d,dy=(b.y-a.y)/d;
     a.vx-=dx*push;a.vy-=dy*push;b.vx+=dx*push;b.vy+=dy*push;
    }
   }
  }
  fighters.forEach(f=>updateFighter(f,dt));
+ updateBeasts(dt);
  orbs.forEach(o=>o.pulse+=.08*dt);
  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.95;p.vy*=.95;p.life-=dt});
  particles=particles.filter(p=>p.life>0);
@@ -1042,6 +961,7 @@ function update(dt){
  shockwaves=shockwaves.filter(s=>s.life>0);
 
  $('aliveCount').textContent=fighters.filter(f=>f.alive).length;
+ $('beastCount').textContent=beasts.filter(b=>b.alive).length;
  $('orbCount').textContent=orbs.length;
  $('crowdMood').textContent=Math.round(58+Math.sin(simTime*.04)*24+Math.random()*16)+'%';
  if(fighters.filter(f=>f.alive).length<=1)finishFight();
@@ -1049,183 +969,170 @@ function update(dt){
 
 function drawArenaFloor(tKey){
  const t=terrains[tKey]||terrains.rome;
- const grad=ctx.createRadialGradient(C,C,50,C,C,W*.72);
- grad.addColorStop(0,t.bg);
- grad.addColorStop(1,t.bg2);
- ctx.fillStyle=grad;
- ctx.fillRect(0,0,W,W);
+ const grad=ctx.createRadialGradient(CX,CY,60,CX,CY,W*.65);
+ grad.addColorStop(0,t.bg);grad.addColorStop(1,t.bg2);
+ ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
 
- for(let i=0;i<150;i++){
-  const x=(i*103+29)%W,y=(i*167+47)%W;
-  ctx.fillStyle=i%2?'#ffffff08':'#0000001a';
-  ctx.fillRect(x,y,6,2);
+ for(let i=0;i<140;i++){
+  const x=(i*113+29)%W,y=(i*79+47)%H;
+  ctx.fillStyle=i%2?'#ffffff08':'#0000001a';ctx.fillRect(x,y,7,2);
  }
 
- ctx.save();
- ctx.translate(C,C);
-
- ctx.fillStyle='#00000038';
- ctx.beginPath();ctx.arc(0,5,R+7,0,Math.PI*2);ctx.fill();
+ ctx.save();ctx.translate(CX,CY);
+ ctx.fillStyle='#0000003a';
+ ctx.beginPath();ctx.ellipse(0,6,ARENA_RX+8,ARENA_RY+8,0,0,Math.PI*2);ctx.fill();
 
  ctx.strokeStyle=t.line;ctx.lineWidth=9;
- ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.ellipse(0,0,ARENA_RX,ARENA_RY,0,0,Math.PI*2);ctx.stroke();
 
  ctx.strokeStyle='#17130f';ctx.lineWidth=3.5;
- ctx.beginPath();ctx.arc(0,0,R-15,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.ellipse(0,0,ARENA_RX-15,ARENA_RY-13,0,0,Math.PI*2);ctx.stroke();
 
- ctx.strokeStyle='#ffffff16';ctx.lineWidth=1.5;
- ctx.beginPath();ctx.arc(0,0,135,0,Math.PI*2);ctx.stroke();
-
- for(let i=0;i<24;i++){
-  const a=i*Math.PI/12;
-  ctx.strokeStyle='#0000002e';ctx.lineWidth=3;
-  ctx.beginPath();
-  ctx.moveTo(Math.cos(a)*(R-21),Math.sin(a)*(R-21));
-  ctx.lineTo(Math.cos(a)*(R-46),Math.sin(a)*(R-46));
-  ctx.stroke();
- }
+ ctx.strokeStyle='#ffffff15';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.ellipse(0,0,180,95,0,0,Math.PI*2);ctx.stroke();
 
  if(tKey==='lava'){
   for(let i=0;i<8;i++){
-   const a=i*Math.PI/4+.2;
-   const pulse=.65+.35*Math.sin(simTime*.08+i);
-   ctx.strokeStyle=`rgba(255,100,25,${pulse})`;
-   ctx.lineWidth=6;
+   const a=i*Math.PI/4+.2,pulse=.65+.35*Math.sin(simTime*.08+i);
+   ctx.strokeStyle=`rgba(255,100,25,${pulse})`;ctx.lineWidth=6;
    ctx.beginPath();
-   ctx.moveTo(Math.cos(a)*75,Math.sin(a)*75);
-   ctx.quadraticCurveTo(Math.cos(a+.18)*185,Math.sin(a+.18)*185,Math.cos(a+.08)*290,Math.sin(a+.08)*290);
+   ctx.moveTo(Math.cos(a)*85,Math.sin(a)*45);
+   ctx.quadraticCurveTo(Math.cos(a+.15)*250,Math.sin(a+.15)*125,Math.cos(a+.06)*390,Math.sin(a+.06)*190);
    ctx.stroke();
   }
  }else if(tKey==='ice'){
   ctx.strokeStyle='#d9f7ff44';ctx.lineWidth=2;
   for(let i=0;i<12;i++){
    const a=i*Math.PI/6;
-   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*325,Math.sin(a)*325);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*420,Math.sin(a)*205);ctx.stroke();
   }
  }else if(tKey==='temple'){
   for(let i=0;i<8;i++){
-   const a=i*Math.PI/4;
-   const px=Math.cos(a)*290,py=Math.sin(a)*290;
-   ctx.fillStyle='#211e18';ctx.beginPath();ctx.arc(px+3,py+4,16,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle='#4b4539';ctx.beginPath();ctx.arc(px,py,16,0,Math.PI*2);ctx.fill();
+   const a=i*Math.PI/4,px=Math.cos(a)*395,py=Math.sin(a)*188;
+   ctx.fillStyle='#211e18';ctx.beginPath();ctx.arc(px+3,py+4,15,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#4b4539';ctx.beginPath();ctx.arc(px,py,15,0,Math.PI*2);ctx.fill();
    ctx.strokeStyle='#a89776';ctx.lineWidth=1.5;ctx.stroke();
   }
  }
-
  ctx.restore();
 
- floorMarks.forEach(m=>{
-  ctx.fillStyle=m.color;
-  ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,Math.PI*2);ctx.fill();
- });
+ floorMarks.forEach(m=>{ctx.fillStyle=m.color;ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,Math.PI*2);ctx.fill()});
 }
 
 function drawGladiator(f){
  if(!f.alive)return;
-
  const isRaging=f.ability==='berserk_rage'&&f.hp<35;
- if(isRaging){
+ const isFeared=f.fearTimer>0;
+
+ if(isRaging||isFeared){
   ctx.save();
-  ctx.strokeStyle='rgba(255,70,40,.65)';
+  ctx.strokeStyle=isFeared?'rgba(250,204,21,.75)':'rgba(255,70,40,.7)';
   ctx.lineWidth=3;
-  ctx.beginPath();ctx.arc(f.x,f.y,19+Math.sin(simTime*.25)*2.5,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(f.x,f.y,20+Math.sin(simTime*.25)*2.5,0,Math.PI*2);ctx.stroke();
   ctx.restore();
  }
 
- ctx.fillStyle='#00000052';
- ctx.beginPath();ctx.ellipse(f.x,f.y+13,16,7.5,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#00000055';
+ ctx.beginPath();ctx.ellipse(f.x,f.y+13,17,7.5,0,0,Math.PI*2);ctx.fill();
 
- ctx.save();
- ctx.translate(f.x,f.y);
- ctx.rotate(f.angle);
+ ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);
 
- const swing=f.attack>0?Math.sin((14-f.attack)*.45)*.9:Math.sin(simTime*.08+f.idx)*.08;
-
- ctx.save();
- ctx.rotate(swing);
- ctx.strokeStyle='#6e4722';ctx.lineWidth=4;
- ctx.beginPath();ctx.moveTo(6,-8);ctx.lineTo(14,-8);ctx.stroke();
- ctx.strokeStyle='#f5f2e9';ctx.lineWidth=3.8;
- ctx.beginPath();ctx.moveTo(14,-8);ctx.lineTo(34,-8);ctx.stroke();
+ const swing=f.attack>0?Math.sin((14-f.attack)*.45)*.95:Math.sin(simTime*.08+f.idx)*.08;
+ ctx.save();ctx.rotate(swing);
+ ctx.strokeStyle='#6e4722';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(6,-9);ctx.lineTo(14,-9);ctx.stroke();
+ ctx.strokeStyle='#f5f2e9';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(14,-9);ctx.lineTo(35,-9);ctx.stroke();
  ctx.restore();
 
  if(f.shield){
-  ctx.strokeStyle='#deb05c';ctx.lineWidth=3.2;
-  ctx.fillStyle='#2a303f';
-  ctx.beginPath();ctx.arc(4,8,9,-Math.PI*.45,Math.PI*.45);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#e2b45e';ctx.lineWidth=3.2;ctx.fillStyle='#2a303f';
+  ctx.beginPath();ctx.arc(4,9,9.5,-Math.PI*.45,Math.PI*.45);ctx.fill();ctx.stroke();
  }
 
- const bodyGrad=ctx.createRadialGradient(-3,-3,2,0,0,15);
+ const bodyGrad=ctx.createRadialGradient(-3,-3,2,0,0,15.5);
  bodyGrad.addColorStop(0,f.flash>0?'#ffffff':'#ffffff44');
  bodyGrad.addColorStop(.25,f.flash>0?'#ffffff':f.color);
- bodyGrad.addColorStop(1,'#13151c');
- ctx.fillStyle=bodyGrad;
- ctx.strokeStyle='#0f1117';ctx.lineWidth=2.2;
- ctx.beginPath();ctx.arc(0,0,14.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+ bodyGrad.addColorStop(1,'#12141b');
+ ctx.fillStyle=bodyGrad;ctx.strokeStyle='#0f1117';ctx.lineWidth=2.2;
+ ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();ctx.stroke();
 
  if(f.helmet==='crest'){
-  ctx.strokeStyle='#ef4444';ctx.lineWidth=3.5;
-  ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(7,0);ctx.stroke();
+  ctx.strokeStyle='#ef4444';ctx.lineWidth=3.8;ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(7,0);ctx.stroke();
  }else if(f.helmet==='horned'){
-  ctx.strokeStyle='#e5e7eb';ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(2,-13);ctx.lineTo(10,-19);ctx.moveTo(2,13);ctx.lineTo(10,19);ctx.stroke();
+  ctx.strokeStyle='#e5e7eb';ctx.lineWidth=3.2;
+  ctx.beginPath();ctx.moveTo(2,-13);ctx.lineTo(10,-20);ctx.moveTo(2,13);ctx.lineTo(10,20);ctx.stroke();
  }else if(f.helmet==='crown'){
-  ctx.fillStyle='#fde047';
-  ctx.beginPath();ctx.arc(0,0,6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(0,0,6.5,0,Math.PI*2);ctx.fill();
  }
 
- ctx.fillStyle='#f9d78c';
- ctx.beginPath();ctx.arc(7,0,3.2,0,Math.PI*2);ctx.fill();
-
+ ctx.fillStyle='#f9d78c';ctx.beginPath();ctx.arc(7,0,3.3,0,Math.PI*2);ctx.fill();
  ctx.restore();
 
- const bw=42,bh=6,bx=f.x-bw/2,by=f.y-28;
+ const bw=44,bh=6,bx=f.x-bw/2,by=f.y-29;
  ctx.fillStyle='#0e1016';ctx.fillRect(bx-1,by-1,bw+2,bh+2);
  ctx.fillStyle=f.hp>55?'#4cd97b':f.hp>25?'#eab345':'#e54848';
  ctx.fillRect(bx,by,bw*Math.max(0,f.hp)/100,bh);
 
+ const tag=isFeared?' 😨':isRaging?' 🔥':'';
  ctx.font='bold 11.5px Tahoma';ctx.textAlign='center';
- ctx.fillStyle='#000000dd';ctx.fillText(f.name,f.x+1,by-5);
- ctx.fillStyle=f.isCustom?'#fde047':'#fff';ctx.fillText(f.name,f.x,by-6);
+ ctx.fillStyle='#000000dd';ctx.fillText(f.name+tag,f.x+1,by-5);
+ ctx.fillStyle=f.isCustom?'#fde047':'#fff';ctx.fillText(f.name+tag,f.x,by-6);
+}
+
+function drawBeast(b){
+ if(!b.alive)return;
+ ctx.fillStyle='#00000055';
+ ctx.beginPath();ctx.ellipse(b.x,b.y+12,21,9,0,0,Math.PI*2);ctx.fill();
+
+ ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.angle);
+ const fur=b.flash>0?'#fff':(b.kind==='lion'?'#d97706':'#312e81');
+ const mane=b.kind==='lion'?'#78350f':'#1e1b4b';
+
+ ctx.strokeStyle=fur;ctx.lineWidth=3.5;
+ ctx.beginPath();ctx.moveTo(-16,0);ctx.quadraticCurveTo(-26,Math.sin(simTime*.2)*8,-28,0);ctx.stroke();
+
+ ctx.fillStyle=fur;ctx.strokeStyle='#111';ctx.lineWidth=2;
+ ctx.beginPath();ctx.ellipse(0,0,19,12,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+
+ if(b.kind==='lion'){
+  ctx.fillStyle=mane;ctx.beginPath();ctx.arc(10,0,11.5,0,Math.PI*2);ctx.fill();
+ }
+ ctx.fillStyle=fur;ctx.beginPath();ctx.arc(12,0,8.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+
+ ctx.fillStyle='#ff4d4d';
+ ctx.beginPath();ctx.arc(16,-3.5,2.2,0,Math.PI*2);ctx.arc(16,3.5,2.2,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+
+ ctx.font='bold 11.5px Tahoma';ctx.textAlign='center';
+ ctx.fillStyle='#fde047';ctx.fillText(b.title,b.x,b.y-22);
 }
 
 function draw(){
- ctx.clearRect(0,0,W,W);
+ ctx.clearRect(0,0,W,H);
  ctx.save();
- if(shake>0){
-  ctx.translate(random(-shake,shake),random(-shake,shake));
- }
+ if(shake>0)ctx.translate(random(-shake,shake),random(-shake,shake));
  drawArenaFloor($('terrain').value);
 
  orbs.forEach(o=>{
   const r=10+Math.sin(o.pulse)*2.2;
   ctx.save();
-  ctx.fillStyle=o.color+'33';
-  ctx.beginPath();ctx.arc(o.x,o.y,r+5,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle=o.color;
-  ctx.beginPath();ctx.arc(o.x,o.y,r,0,Math.PI*2);ctx.fill();
-  ctx.font='bold 10px Tahoma';ctx.textAlign='center';ctx.fillStyle='#fff';
-  ctx.fillText(o.label,o.x,o.y-r-6);
+  ctx.fillStyle=o.color+'33';ctx.beginPath();ctx.arc(o.x,o.y,r+5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=o.color;ctx.beginPath();ctx.arc(o.x,o.y,r,0,Math.PI*2);ctx.fill();
+  ctx.font='bold 10px Tahoma';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(o.label,o.x,o.y-r-6);
   ctx.restore();
  });
 
  shockwaves.forEach(s=>{
-  ctx.save();
-  ctx.globalAlpha=Math.max(0,s.life*.75);
-  ctx.strokeStyle=s.color;ctx.lineWidth=3.2;
-  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.stroke();
-  ctx.restore();
+  ctx.save();ctx.globalAlpha=Math.max(0,s.life*.75);ctx.strokeStyle=s.color;ctx.lineWidth=3.2;
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.stroke();ctx.restore();
  });
 
  particles.forEach(p=>{
-  ctx.save();
-  ctx.globalAlpha=Math.max(0,p.life/30);
-  ctx.fillStyle=p.color;
-  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
-  ctx.restore();
+  ctx.save();ctx.globalAlpha=Math.max(0,p.life/30);ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore();
  });
 
  fighters.forEach(drawGladiator);
+ beasts.forEach(drawBeast);
  ctx.restore();
 }
 
@@ -1240,8 +1147,6 @@ function loop(t){
 
 function finishFight(){
  running=false;cancelAnimationFrame(raf);shake=0;
- syncBanners();
-
  const alive=fighters.filter(f=>f.alive);
  const rankedFighters=[...alive,...eliminationOrder.slice().reverse().map(idx=>fighters[idx])].filter(Boolean);
  if(rankedFighters.length===0)return;
@@ -1250,29 +1155,19 @@ function finishFight(){
 
  fighters.forEach(f=>{
   const st=ensureFStat(f.name);
-  st.matches+=1;
-  st.kills+=(f.kills||0);
+  st.matches+=1;st.kills+=(f.kills||0);
   if(f.idx===rankedFighters[0].idx)st.wins+=1;
-
   if(f.isCustom){
-   myGlad.matches+=1;
-   myGlad.kills+=(f.kills||0);
-   if(f.idx===rankedFighters[0].idx){
-    myGlad.wins+=1;
-    myGlad.gold+=180;
-    log('💰 گلادیاتور شخصی شما «'+myGlad.name+'» ۱۸۰ سکه جایزه پیروزی گرفت!');
-   }else{
-    myGlad.gold+=50;
-   }
-   saveMyGlad();
-   renderMyGladUI();
+   myGlad.matches+=1;myGlad.kills+=(f.kills||0);
+   if(f.idx===rankedFighters[0].idx){myGlad.wins+=1;myGlad.gold+=180;log('💰 گلادیاتور شخصی شما «'+myGlad.name+'» ۱۸۰ سکه جایزه برد!')}
+   else myGlad.gold+=50;
+   saveMyGlad();renderMyGladUI();
   }
  });
  saveFStats();
 
  const podium=rankedFighters.slice(0,3);
- const lines=podium.map((f,i)=>['🥇 قهرمان','🥈 نفر دوم','🥉 نفر سوم'][i]+' : '+esc(f.name));
- $('result').innerHTML=lines.join('<br>')+(podium.length<3?'<br><span class="small">جایگاه سوم در این مسابقه وجود ندارد.</span>':'');
+ $('result').innerHTML=podium.map((f,i)=>['🥇 قهرمان','🥈 نفر دوم','🥉 نفر سوم'][i]+' : '+esc(f.name)).join('<br>')+(podium.length<3?'<br><span class="small">جایگاه سوم در این مسابقه وجود ندارد.</span>':'');
  $('overlay').classList.remove('hidden');
  $('overlay').innerHTML='<span>🏆 '+esc(rankedFighters[0].name)+' قهرمان میدان شد!</span>';
  sayStatus('مسابقه به پایان رسید');
@@ -1296,13 +1191,8 @@ function finishFight(){
 
 function renderHistory(){
  $('matchHistory').innerHTML=history.length?history.map((h,i)=>`<div class="card">${i+1}. 🏆 ${esc(h.winner)} <span class="small">| ${esc(h.date)} (${esc(h.mode)})</span><br>🥈 ${esc(h.second)} | 🥉 ${esc(h.third)}</div>`).join(''):'تاریخچه‌ای وجود ندارد.';
-
- const rows=Object.entries(fighterStats)
-  .sort((a,b)=>(b[1].wins*10+b[1].kills)-(a[1].wins*10+a[1].kills));
-
- $('champions').innerHTML=rows.length
-  ?rows.map(([n,st],i)=>`<div class="card">${i===0?'👑 ':''}<b>${esc(n)}</b> — ${st.wins} برد | ${st.kills} حذف حریف | ${st.matches} نبرد</div>`).join('')
-  :'هنوز آماری ثبت نشده است.';
+ const rows=Object.entries(fighterStats).sort((a,b)=>(b[1].wins*10+b[1].kills)-(a[1].wins*10+a[1].kills));
+ $('champions').innerHTML=rows.length?rows.map(([n,st],i)=>`<div class="card">${i===0?'👑 ':''}<b>${esc(n)}</b> — ${st.wins} برد | ${st.kills} حذف حریف | ${st.matches} نبرد</div>`).join(''):'هنوز آماری ثبت نشده است.';
 }
 renderHistory();
 
@@ -1312,93 +1202,46 @@ $('clearHistoryBtn').onclick=()=>{
  renderHistory();
 };
 
-/* ---------------- لیگ گلادیاتورها ---------------- */
+/* ---------------- لیگ ---------------- */
 function createLeague(){
  if(running){alert('ابتدا مسابقه جاری را تمام یا متوقف کن.');return}
  const n=+$('leagueCount').value;
  const includeMe=$('leagueIncludeMe').value==='yes';
  const allPool=getAllContestantEntries();
+ let teams=includeMe
+  ?[allPool.find(x=>x.isCustom),...roster.slice(0,Math.max(1,n-1)).map((r,i)=>({key:'roster_'+i,name:r.name,color:r.color,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none',shield:i%2===0,isCustom:false}))].slice(0,n)
+  :roster.slice(0,n).map((r,i)=>({key:'roster_'+i,name:r.name,color:r.color,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none',shield:i%2===0,isCustom:false}));
 
- let teams=[];
- if(includeMe){
-  const meEntry=allPool.find(x=>x.isCustom);
-  const others=roster.slice(0,Math.max(1,n-1)).map((r,i)=>({
-   key:'roster_'+i,name:r.name,color:r.color,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none',shield:i%2===0,isCustom:false
-  }));
-  teams=[meEntry,...others].slice(0,n);
- }else{
-  teams=roster.slice(0,n).map((r,i)=>({
-   key:'roster_'+i,name:r.name,color:r.color,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none',shield:i%2===0,isCustom:false
-  }));
+ const standings={};teams.forEach(t=>{standings[t.key]={key:t.key,name:t.name,played:0,won:0,lost:0,kills:0,pts:0,entry:t}});
+ const matches=[];let roundNum=1;
+ for(let i=0;i<teams.length;i++)for(let j=i+1;j<teams.length;j++){
+  matches.push({id:matches.length+1,round:roundNum++,aKey:teams[i].key,bKey:teams[j].key,aName:teams[i].name,bName:teams[j].name,winnerKey:null,done:false});
  }
-
- const standings={};
- teams.forEach(t=>{
-  standings[t.key]={key:t.key,name:t.name,played:0,won:0,lost:0,kills:0,pts:0,entry:t};
- });
-
- const matches=[];
- let roundNum=1;
- for(let i=0;i<teams.length;i++){
-  for(let j=i+1;j<teams.length;j++){
-   matches.push({
-    id:matches.length+1,
-    round:roundNum++,
-    aKey:teams[i].key,
-    bKey:teams[j].key,
-    aName:teams[i].name,
-    bName:teams[j].name,
-    winnerKey:null,
-    done:false
-   });
-  }
- }
-
- league={
-  terrain:$('leagueTerrain').value,
-  standings,
-  matches,
-  finished:false
- };
+ league={terrain:$('leagueTerrain').value,standings,matches,finished:false};
  localStorage.setItem('glad_league',JSON.stringify(league));
  $('leagueInfo').textContent=`فصل جدید لیگ با ${teams.length} گلادیاتور و ${matches.length} مسابقه ساخته شد.`;
  $('playNextLeagueBtn').disabled=false;
+ mountStageTo('arenaMountLeague');
  renderLeague();
 }
 
 function renderLeague(){
  if(!league){
-  $('leagueStandings').textContent='جدولی ثبت نشده است.';
-  $('leagueSchedule').textContent='برنامه‌ای وجود ندارد.';
-  $('playNextLeagueBtn').disabled=true;
-  return;
+  $('leagueStandings').textContent='جدولی ثبت نشده است.';$('leagueSchedule').textContent='برنامه‌ای وجود ندارد.';
+  $('playNextLeagueBtn').disabled=true;return;
  }
-
  const sorted=Object.values(league.standings).sort((a,b)=>b.pts-a.pts||b.won-a.won||b.kills-a.kills);
- $('leagueStandings').innerHTML=`
-  <table>
-   <thead><tr><th>رتبه</th><th>گلادیاتور</th><th>بازی</th><th>برد</th><th>باخت</th><th>حذف</th><th>امتیاز</th></tr></thead>
-   <tbody>
-    ${sorted.map((s,idx)=>`<tr><td>${idx+1}</td><td><b>${esc(s.name)}</b></td><td>${s.played}</td><td>${s.won}</td><td>${s.lost}</td><td>${s.kills}</td><td><b>${s.pts}</b></td></tr>`).join('')}
-   </tbody>
-  </table>`;
-
- $('leagueSchedule').innerHTML=league.matches.map(m=>`
-  <div class="small" style="padding:5px 0;border-bottom:1px solid #2b3142">
-   بازی ${m.id}: ${esc(m.aName)} ⚔️ ${esc(m.bName)} — ${m.done?'<span class="good">برنده: '+esc(league.standings[m.winnerKey]?.name||'—')+'</span>':'در انتظار'}
-  </div>`).join('');
-
+ $('leagueStandings').innerHTML=`<table><thead><tr><th>رتبه</th><th>گلادیاتور</th><th>بازی</th><th>برد</th><th>باخت</th><th>حذف</th><th>امتیاز</th></tr></thead><tbody>${
+  sorted.map((s,idx)=>`<tr><td>${idx+1}</td><td><b>${esc(s.name)}</b></td><td>${s.played}</td><td>${s.won}</td><td>${s.lost}</td><td>${s.kills}</td><td><b>${s.pts}</b></td></tr>`).join('')
+ }</tbody></table>`;
+ $('leagueSchedule').innerHTML=league.matches.map(m=>`<div class="small" style="padding:5px 0;border-bottom:1px solid #2b3142">بازی ${m.id}: ${esc(m.aName)} ⚔️ ${esc(m.bName)} — ${m.done?'<span class="good">برنده: '+esc(league.standings[m.winnerKey]?.name||'—')+'</span>':'در انتظار'}</div>`).join('');
  const nextM=league.matches.find(m=>!m.done);
  $('playNextLeagueBtn').disabled=!nextM||running;
  if(!nextM&&!league.finished){
   league.finished=true;
   const champ=sorted[0];
   $('leagueInfo').innerHTML='🏆 فصل لیگ به پایان رسید! قهرمان لیگ: <b>'+esc(champ.name)+'</b> با '+champ.pts+' امتیاز.';
-  if(champ.entry.isCustom){
-   myGlad.gold+=350;
-   saveMyGlad();renderMyGladUI();
-   log('👑 تبریک! گلادیاتور شخصی شما قهرمان لیگ شد و ۳۵۰ سکه جایزه فصل گرفت!');
-  }
+  if(champ.entry.isCustom){myGlad.gold+=350;saveMyGlad();renderMyGladUI()}
   localStorage.setItem('glad_league',JSON.stringify(league));
  }
 }
@@ -1407,31 +1250,22 @@ function playNextLeagueMatch(){
  if(!league||running)return;
  const m=league.matches.find(x=>!x.done);
  if(!m){renderLeague();return}
+ mountStageTo('arenaMountLeague');
  const pool=[league.standings[m.aKey].entry,league.standings[m.bKey].entry];
- currentLeagueMatch={match:m,contestants:pool,round:m.round,aName:m.aName,bName:m.bName};
+ currentLeagueMatch={match:m,contestants:pool};
  $('terrain').value=league.terrain;
  $('playNextLeagueBtn').disabled=true;
  setBetMode('duel',pool);
- tab('arena');
  startFight(pool,'league');
 }
 
 function recordLeagueResult(winnerKey){
  if(!league||!currentLeagueMatch)return;
- const m=currentLeagueMatch.match;
- const loserKey=m.aKey===winnerKey?m.bKey:m.aKey;
- m.winnerKey=winnerKey;
- m.done=true;
-
- const wTeam=league.standings[winnerKey];
- const lTeam=league.standings[loserKey];
- if(wTeam){wTeam.played++;wTeam.won++;wTeam.pts+=3}
- if(lTeam){lTeam.played++;lTeam.lost++}
-
- fighters.forEach(f=>{
-  if(league.standings[f.key])league.standings[f.key].kills+=(f.kills||0);
- });
-
+ const m=currentLeagueMatch.match,loserKey=m.aKey===winnerKey?m.bKey:m.aKey;
+ m.winnerKey=winnerKey;m.done=true;
+ if(league.standings[winnerKey]){league.standings[winnerKey].played++;league.standings[winnerKey].won++;league.standings[winnerKey].pts+=3}
+ if(league.standings[loserKey]){league.standings[loserKey].played++;league.standings[loserKey].lost++}
+ fighters.forEach(f=>{if(league.standings[f.key])league.standings[f.key].kills+=(f.kills||0)});
  currentLeagueMatch=null;
  localStorage.setItem('glad_league',JSON.stringify(league));
  renderLeague();
@@ -1445,26 +1279,19 @@ renderLeague();
 function createTournament(){
  if(running){alert('ابتدا مسابقه جاری را تمام یا متوقف کن.');return}
  const n=+$('tCount').value;
- const pool=roster.slice(0,n).map((r,i)=>({
-  key:'roster_'+i,name:r.name,color:r.color,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none',shield:i%2===0,isCustom:false
- })).sort(()=>Math.random()-.5);
-
+ const pool=roster.slice(0,n).map((r,i)=>({key:'roster_'+i,name:r.name,color:r.color,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none',shield:i%2===0,isCustom:false})).sort(()=>Math.random()-.5);
  let size=1;while(size<n)size*=2;
  const slots=pool.slice();while(slots.length<size)slots.push(null);
  tournament={active:true,rounds:[],terrain:$('tTerrain').value,champion:null};
- const first=[];
- for(let i=0;i<size;i+=2){
-  const a=slots[i],b=slots[i+1];
-  first.push({a,b,winner:b===null?a:null,done:b===null||a===null});
- }
+ const first=[];for(let i=0;i<size;i+=2){const a=slots[i],b=slots[i+1];first.push({a,b,winner:b===null?a:null,done:b===null||a===null})}
  tournament.rounds.push(first);
  advanceByes();
+ mountStageTo('arenaMountTourney');
  renderBracket();
  if(tournament.active){
-  $('tournamentInfo').textContent='تورنمنت با '+n+' شرکت‌کننده ساخته شد. روی «شروع مسابقه بعدی» بزن تا مستقیم وارد میدان شوی.';
+  $('tournamentInfo').textContent='تورنمنت با '+n+' شرکت‌کننده ساخته شد. روی «شروع مسابقه بعدی تورنمنت» بزن تا همین‌جا مبارزه را ببینی.';
   $('nextTournament').disabled=false;
  }
- tab('tournament');
 }
 
 function advanceByes(){
@@ -1477,11 +1304,7 @@ function advanceByes(){
   const winners=round.map(m=>m.winner).filter(x=>x!==null&&x!==undefined);
   if(winners.length<=1){tournament.champion=winners[0]??null;tournament.active=false;changed=false;break}
   if(tournament.rounds.length>0&&tournament.rounds.length<10){
-   const next=[];
-   for(let i=0;i<winners.length;i+=2){
-    const a=winners[i],b=winners[i+1]??null;
-    next.push({a,b,winner:b===null?a:null,done:b===null});
-   }
+   const next=[];for(let i=0;i<winners.length;i+=2){const a=winners[i],b=winners[i+1]??null;next.push({a,b,winner:b===null?a:null,done:b===null})}
    tournament.rounds.push(next);changed=true;
   }
  }
@@ -1490,14 +1313,12 @@ function advanceByes(){
 
 function renderBracket(){
  if(!tournament){$('bracket').textContent='';return}
- $('bracket').innerHTML=tournament.rounds.map((round,i)=>`<div class="card"><h3>مرحله ${i+1}</h3>${round.map(m=>`<div class="small">${esc(m.a?.name||'—')} ${m.b===null?'(استراحت)': '⚔️ '+esc(m.b?.name||'—')} ${m.done?' | برنده: <b>'+esc(m.winner?.name||'—')+'</b>':' | در انتظار'}</div>`).join('')}</div>`).join('');
+ $('bracket').innerHTML=tournament.rounds.map((round,i)=>`<div class="card"><h3>مرحله ${i+1}</h3>${round.map(m=>`<div class="small">${esc(m.a?.name||'—')} ${m.b===null?'(استراحت)':'⚔️ '+esc(m.b?.name||'—')} ${m.done?' | برنده: <b>'+esc(m.winner?.name||'—')+'</b>':' | در انتظار'}</div>`).join('')}</div>`).join('');
 }
 
 function nextPending(){
  if(!tournament)return null;
- for(let r=0;r<tournament.rounds.length;r++)for(let j=0;j<tournament.rounds[r].length;j++){
-  const m=tournament.rounds[r][j];if(!m.done&&m.b!==null)return {m,r,j};
- }
+ for(let r=0;r<tournament.rounds.length;r++)for(let j=0;j<tournament.rounds[r].length;j++){const m=tournament.rounds[r][j];if(!m.done&&m.b!==null)return {m,r,j}}
  return null;
 }
 
@@ -1507,19 +1328,18 @@ function startTournamentNext(){
  if(!tournament.active)return;
  const p=nextPending();
  if(!p){advanceByes();renderBracket();return}
+ mountStageTo('arenaMountTourney');
  const pool=[p.m.a,p.m.b];
- currentMatch={...p,contestants:pool,pairNames:[p.m.a.name,p.m.b.name]};
+ currentMatch={...p,contestants:pool};
  $('terrain').value=tournament.terrain;
  $('nextTournament').disabled=true;
  setBetMode('duel',pool);
- tab('arena');
  startFight(pool,'tournament');
 }
 
 function recordTournamentWinner(winnerIdx){
  if(!currentMatch||!tournament)return;
- const winEntry=currentMatch.contestants[winnerIdx]||currentMatch.m.a;
- currentMatch.m.winner=winEntry;
+ currentMatch.m.winner=currentMatch.contestants[winnerIdx]||currentMatch.m.a;
  currentMatch.m.done=true;
  currentMatch=null;
  advanceByes();renderBracket();
@@ -1528,18 +1348,14 @@ function recordTournamentWinner(winnerIdx){
 
 function finishTournament(){
  if(!tournament||tournament.champion===null)return;
- const champ=tournament.champion.name;
- tournament.active=false;
+ const champ=tournament.champion.name;tournament.active=false;
  const dateStr=new Date().toLocaleString('fa-IR');
  history.unshift({date:dateStr,winner:champ,second:'—',third:'—',mode:'تورنمنت'});
  champions.unshift({name:champ,date:dateStr});
  history=history.slice(0,100);champions=champions.slice(0,100);
- localStorage.setItem('glad_history',JSON.stringify(history));
- localStorage.setItem('glad_champions',JSON.stringify(champions));
+ localStorage.setItem('glad_history',JSON.stringify(history));localStorage.setItem('glad_champions',JSON.stringify(champions));
  $('tournamentInfo').innerHTML='👑 قهرمان تورنمنت: <b>'+esc(champ)+'</b>';
- $('nextTournament').disabled=true;
- renderHistory();
- log('👑 '+champ+' قهرمان نهایی تورنمنت شد!');
+ $('nextTournament').disabled=true;renderHistory();log('👑 '+champ+' قهرمان نهایی تورنمنت شد!');
 }
 
 $('createTournament').onclick=createTournament;
@@ -1549,17 +1365,16 @@ function idleScene(){
  const n=+$('fighterCount').value||8;
  fighters=roster.slice(0,n).map((f,i)=>{
   const a=(i/n)*Math.PI*2;
-  return {idx:i,name:f.name,color:f.color,x:C+Math.cos(a)*165,y:C+Math.sin(a)*165,hp:100,alive:true,angle:a+Math.PI/2,attack:0,flash:0,shield:i%2===0,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none'};
+  return {idx:i,name:f.name,color:f.color,x:CX+Math.cos(a)*(ARENA_RX*.52),y:CY+Math.sin(a)*(ARENA_RY*.52),hp:100,alive:true,angle:a+Math.PI/2,attack:0,flash:0,fearTimer:0,shield:i%2===0,helmet:'none',weaponLvl:1,armorLvl:1,ability:'none'};
  });
+ beasts=[];
  draw();
 }
 idleScene();
 renderMyGladUI();
 
 $('terrain').onchange=()=>{if(!running)draw()};
-$('fighterCount').onchange=()=>{
- if(!running){idleScene();renderBetPlayers()}
-};
+$('fighterCount').onchange=()=>{if(!running){idleScene();renderBetPlayers()}};
 </script>
 </body>
 </html>
