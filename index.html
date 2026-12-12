@@ -13,10 +13,10 @@ button{font-family:inherit;color:inherit;border:1px solid #ffffff20;background:#
 button:active{transform:scale(.96)}
 #game{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 .top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
-.panel{background:#101b16eF;border:1px solid #ffffff20;border-radius:15px;padding:10px 13px;backdrop-filter:blur(10px);box-shadow:0 5px 25px #0005}
+.panel{background:#101b16ef;border:1px solid #ffffff20;border-radius:15px;padding:10px 13px;backdrop-filter:blur(10px);box-shadow:0 5px 25px #0005}
 .top .panel{pointer-events:auto}
 .brand{font-size:13px;font-weight:bold;letter-spacing:1px;color:#b8e7a9}
-.stats{font-size:10px;color:#c5d0c7;margin-top:5px}
+.stats{font-size:10px;color:#c5d0c7;margin-top:5px;line-height:1.8}
 .actions{display:flex;gap:6px}
 .actions button{padding:9px;font-size:11px}
 .bottom{position:fixed;bottom:10px;left:10px;right:10px;display:flex;gap:7px;align-items:end}
@@ -109,7 +109,7 @@ button:active{transform:scale(.96)}
 <div id="toast"></div>
 
 <script>
-(() => {
+(()=>{
 "use strict";
 
 const canvas=document.getElementById("game");
@@ -120,12 +120,12 @@ const toastBox=document.getElementById("toast");
 let W=0,H=0,DPR=1;
 let camera={x:0,y:0,zoom:1};
 let world={w:2400,h:1700};
+
 let people=[],animals=[],foods=[],trees=[],waters=[],rocks=[],houses=[];
 let selected=null,tool="select",paused=false,speed=1;
 let worldTime=0,weather="sun",isNight=false;
 let nextId=1,lastTime=0,toastTimer=null;
-let follow=false;
-let particles=[];
+let follow=false,particles=[];
 
 const rand=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -142,9 +142,10 @@ function resize(){
 addEventListener("resize",resize);resize();
 
 function toast(s){
- toastBox.textContent=s;toastBox.classList.add("show");
+ toastBox.textContent=s;
+ toastBox.classList.add("show");
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>toastBox.classList.remove("show"),1900);
+ toastTimer=setTimeout(()=>toastBox.classList.remove("show"),2200);
 }
 function id(){return nextId++}
 function newName(){return names[Math.floor(Math.random()*names.length)]}
@@ -152,21 +153,23 @@ function newName(){return names[Math.floor(Math.random()*names.length)]}
 function createPerson(x,y,gender="male",mother=null,father=null){
  const p={
   id:id(),x,y,vx:0,vy:0,gender,name:newName(),
-  age:mother?0:rand(18,30),health:100,hunger:rand(5,25),
-  energy:rand(65,100),social:rand(35,75),
-  partner:null,mother,father,children:[],
-  mood:"در حال زندگی",target:null,
-  think:rand(1,4),love:0,home:null,
+  age:mother?0:rand(18,30),
+  health:100,hunger:rand(5,25),energy:rand(65,100),
+  social:rand(35,75),partner:null,mother,father,children:[],
+  mood:"در حال زندگی",target:null,think:rand(1,4),
+  love:0,home:null,wood:0,gatherCooldown:0,
   color:gender==="male"?"#d5a16f":"#d78d9e",
   hair:gender==="male"?"#30251e":"#33212b",
   born:worldTime
  };
  people.push(p);
+
  if(mother){
   mother.children.push(p.id);
   const f=people.find(q=>q.id===father);
   if(f)f.children.push(p.id);
   p.mood="نوزاد";
+  if(mother.home)p.home=mother.home;
  }
  return p;
 }
@@ -175,111 +178,272 @@ function createAnimal(x,y){
  animals.push({id:id(),x,y,vx:rand(-15,15),vy:rand(-15,15),hunger:10,think:2});
 }
 function createFood(x,y){foods.push({id:id(),x,y,amount:100})}
-function createTree(x,y){trees.push({id:id(),x,y,size:rand(.8,1.2)})}
+
+function createTree(x,y){
+ trees.push({
+  id:id(),x,y,size:rand(.8,1.2),
+  wood:8,maxWood:8,regrow:0,worker:null
+ });
+}
 function createWater(x,y){waters.push({id:id(),x,y,r:rand(55,90)})}
 function createRock(x,y){rocks.push({id:id(),x,y,r:rand(12,23)})}
+
 function createHouse(x,y,owner=null){
- houses.push({id:id(),x,y,owner,level:1});
+ const h={id:id(),x,y,owner,level:1,residents:[]};
+ houses.push(h);
+
+ if(owner){
+  const p=people.find(q=>q.id===owner);
+  if(p){
+   p.home=h.id;
+   h.residents.push(p.id);
+   if(p.partner){
+    const partner=people.find(q=>q.id===p.partner);
+    if(partner){
+     partner.home=h.id;
+     if(!h.residents.includes(partner.id))h.residents.push(partner.id);
+    }
+   }
+   for(const childId of p.children){
+    const child=people.find(q=>q.id===childId);
+    if(child){
+     child.home=h.id;
+     if(!h.residents.includes(child.id))h.residents.push(child.id);
+    }
+   }
+  }
+ }
+ return h;
 }
 
-function initWorld(){
- people=[];animals=[];foods=[];trees=[];waters=[];rocks=[];houses=[];
- particles=[];selected=null;worldTime=0;nextId=1;
- createPerson(world.w/2-45,world.h/2,"male");
- createPerson(world.w/2+45,world.h/2,"female");
- camera.x=world.w/2;camera.y=world.h/2;camera.zoom=1;
- closePanels();
- toast("جهان تازه متولد شد");
-}
-initWorld();
+function assignFamilyHome(p,h){
+ if(!p||!h)return;
+ p.home=h.id;
+ if(!h.residents.includes(p.id))h.residents.push(p.id);
 
-function screenToWorld(sx,sy){
- return {x:(sx-W/2)/camera.zoom+camera.x,y:(sy-H/2)/camera.zoom+camera.y};
+ const partner=people.find(q=>q.id===p.partner);
+ if(partner){
+  partner.home=h.id;
+  if(!h.residents.includes(partner.id))h.residents.push(partner.id);
+ }
+ for(const childId of p.children){
+  const child=people.find(q=>q.id===childId);
+  if(child){
+   child.home=h.id;
+   if(!h.residents.includes(child.id))h.residents.push(child.id);
+  }
+ }
 }
-function worldToScreen(x,y){
- return {x:(x-camera.x)*camera.zoom+W/2,y:(y-camera.y)*camera.zoom+H/2};
-}
-function inside(x,y){
- return x>0&&y>0&&x<world.w&&y<world.h;
-}
+
 function nearestFood(p){
  let best=null,bd=Infinity;
- for(const f of foods){let d=dist(p,f);if(d<bd){bd=d;best=f}}
+ for(const f of foods){
+  const d=dist(p,f);
+  if(d<bd){bd=d;best=f}
+ }
  return best;
 }
 function nearestPerson(p){
  let best=null,bd=Infinity;
- for(const q of people){if(q===p)continue;let d=dist(p,q);if(d<bd){bd=d;best=q}}
+ for(const q of people){
+  if(q===p)continue;
+  const d=dist(p,q);
+  if(d<bd){bd=d;best=q}
+ }
  return best;
+}
+function nearestTree(p){
+ let best=null,bd=Infinity;
+ for(const t of trees){
+  if(t.wood<=0)continue;
+  if(t.worker!==null&&t.worker!==p.id)continue;
+  const d=dist(p,t);
+  if(d<bd){bd=d;best=t}
+ }
+ return best;
+}
+function releaseTree(p){
+ if(p.target&&p.target.type==="wood"){
+  const t=trees.find(q=>q.id===p.target.treeId);
+  if(t&&t.worker===p.id)t.worker=null;
+ }
 }
 function moveToward(p,target,dt,amount=1){
  if(!target)return;
- let dx=target.x-p.x,dy=target.y-p.y,d=Math.hypot(dx,dy)||1;
+ const dx=target.x-p.x,dy=target.y-p.y;
+ const d=Math.hypot(dx,dy)||1;
  p.vx+=(dx/d)*amount*dt*20;
  p.vy+=(dy/d)*amount*dt*20;
 }
+
 function updatePerson(p,dt){
- p.age+=dt/(60*60*24*365)*24*365;
+ p.age+=dt/3600;
  p.hunger=clamp(p.hunger+dt*1.35,0,100);
  p.energy=clamp(p.energy+(p.mood==="استراحت"?dt*4:-dt*.55),0,100);
  p.social=clamp(p.social-dt*.3,0,100);
  p.think-=dt;
+ p.gatherCooldown=Math.max(0,p.gatherCooldown-dt);
 
- if(p.age<2){p.mood="نوزاد";p.vx*=.9;p.vy*=.9;return}
- if(p.age<13){p.mood="کودک"}
+ if(p.age<2){
+  p.mood="نوزاد";
+  p.vx*=.9;p.vy*=.9;
+  return;
+ }
+
+ if(p.age<13)p.mood="کودک";
+
+ // تصمیم‌گیری هوشمندانه برای ساخت خانه
+ const adult=p.age>=18;
+ const home=houses.find(h=>h.id===p.home);
+
+ if(adult&&!home&&p.wood>=8){
+  releaseTree(p);
+  p.target={x:p.x,y:p.y,type:"build"};
+  p.mood="در حال ساخت خانه";
+ }
 
  if(p.think<=0){
-  p.think=rand(1.5,4);
+  p.think=rand(1.5,3.5);
+
   if(p.hunger>55){
-   let f=nearestFood(p);
-   if(f){p.target={x:f.x,y:f.y,type:"food"};p.mood="دنبال غذا"}
-   else{p.target=null;p.mood="گرسنه"}
-  }else if(p.energy<18){
+   releaseTree(p);
+   const f=nearestFood(p);
+   if(f){
+    p.target={x:f.x,y:f.y,type:"food",foodId:f.id};
+    p.mood="دنبال غذا";
+   }else{
+    p.target=null;p.mood="گرسنه";
+   }
+  }
+  else if(p.energy<18){
+   releaseTree(p);
    p.target=null;p.mood="استراحت";
-  }else if(p.social<35){
-   let q=nearestPerson(p);
-   if(q){p.target={x:q.x,y:q.y,type:"social"};p.mood="دنبال همراه"}
-  }else{
-   p.target={x:clamp(p.x+rand(-230,230),30,world.w-30),
-             y:clamp(p.y+rand(-230,230),30,world.h-30),type:"wander"};
+  }
+  else if(adult&&!home&&p.wood>=8){
+   p.target={x:p.x,y:p.y,type:"build"};
+   p.mood="در حال ساخت خانه";
+  }
+  else if(adult&&!home&&p.wood<8&&trees.some(t=>t.wood>0)){
+   releaseTree(p);
+   const t=nearestTree(p);
+   if(t){
+    t.worker=p.id;
+    p.target={x:t.x,y:t.y,type:"wood",treeId:t.id};
+    p.mood="جمع‌آوری چوب";
+   }
+  }
+  else if(p.social<35){
+   releaseTree(p);
+   const q=nearestPerson(p);
+   if(q){
+    p.target={x:q.x,y:q.y,type:"social"};
+    p.mood="دنبال همراه";
+   }
+  }
+  else{
+   if(p.target&&p.target.type==="wood")releaseTree(p);
+   p.target={
+    x:clamp(p.x+rand(-230,230),30,world.w-30),
+    y:clamp(p.y+rand(-230,230),30,world.h-30),
+    type:"wander"
+   };
    p.mood="در حال گشت‌وگذار";
   }
  }
+
  if(p.target){
-  moveToward(p,p.target,dt,p.target.type==="food"?1.5:1);
-  if(Math.hypot(p.x-p.target.x,p.y-p.target.y)<18){
-   if(p.target.type==="food"){
-    let f=nearestFood(p);
-    if(f&&dist(p,f)<35){
-     p.hunger=Math.max(0,p.hunger-35);
-     f.amount-=35;
-     if(f.amount<=0)foods=foods.filter(a=>a!==f);
-     p.mood="در حال غذا خوردن";
-    }
-   }else if(p.target.type==="social"){
-    p.social=clamp(p.social+18,0,100);
-    const q=nearestPerson(p);
-    if(q&&dist(p,q)<30){
-     q.social=clamp(q.social+8,0,100);
-     if(p.gender!==q.gender&&p.age>=18&&q.age>=18&&p.age<55&&q.age<55){
-      p.love+=dt*.15;q.love+=dt*.15;
+  const target=p.target;
+
+  if(target.type==="wood"){
+   const t=trees.find(q=>q.id===target.treeId);
+
+   if(!t||t.wood<=0){
+    releaseTree(p);
+    p.target=null;
+   }else{
+    target.x=t.x;target.y=t.y;
+    if(dist(p,t)>23){
+     moveToward(p,t,dt,1);
+    }else if(p.gatherCooldown<=0){
+     t.wood--;
+     p.wood++;
+     p.gatherCooldown=1.25;
+     p.mood="در حال جمع‌آوری چوب";
+
+     if(t.wood<=0){
+      t.worker=null;
+      t.regrow=35;
+      p.target=null;
+      p.mood="چوب جمع شد";
+     }
+     if(p.wood>=8){
+      t.worker=null;
+      p.target={x:p.x,y:p.y,type:"build"};
+      p.mood="در حال ساخت خانه";
      }
     }
    }
-   p.target=null;
+  }
+  else if(target.type==="build"){
+   if(p.wood>=8){
+    const h=createHouse(p.x,p.y,p.id);
+    p.wood-=8;
+    assignFamilyHome(p,h);
+    p.target=null;
+    p.mood="خانه‌دار شد";
+    toast("🏠 "+p.name+" خانه ساخت");
+   }else{
+    p.target=null;
+   }
+  }
+  else{
+   moveToward(p,target,dt,target.type==="food"?1.5:1);
+
+   if(Math.hypot(p.x-target.x,p.y-target.y)<18){
+    if(target.type==="food"){
+     const f=foods.find(q=>q.id===target.foodId)||nearestFood(p);
+     if(f&&dist(p,f)<35){
+      p.hunger=Math.max(0,p.hunger-35);
+      f.amount-=35;
+      if(f.amount<=0)foods=foods.filter(a=>a!==f);
+      p.mood="در حال غذا خوردن";
+     }
+     p.target=null;
+    }
+    else if(target.type==="social"){
+     p.social=clamp(p.social+18,0,100);
+     const q=nearestPerson(p);
+     if(q&&dist(p,q)<30){
+      q.social=clamp(q.social+8,0,100);
+      if(p.gender!==q.gender&&p.age>=18&&q.age>=18&&p.age<55&&q.age<55){
+       p.love+=dt*.15;
+       q.love+=dt*.15;
+      }
+     }
+     p.target=null;
+    }
+    else if(target.type==="wander"){
+     p.target=null;
+    }
+   }
   }
  }
- // اصطکاک و محدودیت سرعت
- p.vx*=Math.pow(.12,dt);p.vy*=Math.pow(.12,dt);
- let max= p.mood==="نوزاد"?8:36;
- let v=Math.hypot(p.vx,p.vy);
+
+ p.vx*=Math.pow(.12,dt);
+ p.vy*=Math.pow(.12,dt);
+
+ const max=p.mood==="نوزاد"?8:36;
+ const v=Math.hypot(p.vx,p.vy);
  if(v>max){p.vx=p.vx/v*max;p.vy=p.vy/v*max}
+
  p.x=clamp(p.x+p.vx*dt,12,world.w-12);
  p.y=clamp(p.y+p.vy*dt,12,world.h-12);
 
  if(p.hunger>92)p.health=clamp(p.health-dt*2,0,100);
  else p.health=clamp(p.health+dt*.08,0,100);
+
  if(p.health<=0){
+  releaseTree(p);
   if(selected===p)selected=null;
   people=people.filter(q=>q!==p);
   toast(p.name+" از دنیا رفت");
@@ -288,173 +452,333 @@ function updatePerson(p,dt){
 
 function update(dt){
  worldTime+=dt;
+
+ for(const t of trees){
+  if(t.wood<t.maxWood){
+   t.regrow-=dt;
+   if(t.regrow<=0){
+    t.wood=Math.min(t.maxWood,t.wood+1);
+    t.regrow=t.wood<t.maxWood?12:0;
+   }
+  }
+ }
+
  for(const p of [...people])updatePerson(p,dt);
- // تشکیل زوج و تولد با رضایت و شرایط پایه
+
+ // تشکیل زوج
  for(let i=0;i<people.length;i++){
   const a=people[i];
   if(a.age<18||a.age>55||a.partner||a.love<8)continue;
+
   for(let j=i+1;j<people.length;j++){
    const b=people[j];
    if(b.age<18||b.age>55||b.partner||b.gender===a.gender||b.love<8)continue;
+
    if(dist(a,b)<35){
     a.partner=b.id;b.partner=a.id;
     a.love=0;b.love=0;
+
+    const sharedHome=houses.find(h=>h.id===a.home)||houses.find(h=>h.id===b.home);
+    if(sharedHome){
+     assignFamilyHome(a,sharedHome);
+     assignFamilyHome(b,sharedHome);
+    }
     toast(a.name+" و "+b.name+" تشکیل خانواده دادند");
    }
   }
  }
+
+ // تولد فرزند
  for(const a of people){
   if(!a.partner||a.gender!=="female"||a.age<18||a.age>42||a.hunger>55)continue;
   const b=people.find(p=>p.id===a.partner);
   if(!b)continue;
+
   a.birthCooldown=(a.birthCooldown||0)-dt;
   if(a.birthCooldown<=0&&dist(a,b)<60&&Math.random()<dt*.012){
-   const child=createPerson(a.x+rand(-12,12),a.y+rand(-12,12),Math.random()<.5?"male":"female",a.id,b.id);
+   const child=createPerson(
+    a.x+rand(-12,12),
+    a.y+rand(-12,12),
+    Math.random()<.5?"male":"female",
+    a,b
+   );
+   if(a.home){
+    const h=houses.find(q=>q.id===a.home);
+    if(h)assignFamilyHome(child,h);
+   }
    a.birthCooldown=90;
    toast("✨ فرزند تازه متولد شد: "+child.name);
-   for(let k=0;k<16;k++)particles.push({x:a.x,y:a.y,vx:rand(-35,35),vy:rand(-35,35),life:1});
+
+   for(let k=0;k<16;k++){
+    particles.push({x:a.x,y:a.y,vx:rand(-35,35),vy:rand(-35,35),life:1});
+   }
   }
  }
- // رشد کودک و حرکت حیوانات
+
  for(const a of animals){
   a.think-=dt;
-  if(a.think<=0){a.think=rand(1,4);a.vx=rand(-35,35);a.vy=rand(-35,35)}
+  if(a.think<=0){
+   a.think=rand(1,4);
+   a.vx=rand(-35,35);a.vy=rand(-35,35);
+  }
   a.x=clamp(a.x+a.vx*dt,15,world.w-15);
   a.y=clamp(a.y+a.vy*dt,15,world.h-15);
  }
- for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
+
+ for(const p of particles){
+  p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
+ }
  particles=particles.filter(p=>p.life>0);
- if(follow&&selected){camera.x=selected.x;camera.y=selected.y}
+
+ if(follow&&selected){
+  camera.x=selected.x;
+  camera.y=selected.y;
+ }
 }
 
 function drawGrass(){
- ctx.fillStyle="#65984c";ctx.fillRect(0,0,world.w,world.h);
- // بافت طبیعی چمن
+ ctx.fillStyle="#65984c";
+ ctx.fillRect(0,0,world.w,world.h);
+
  const step=42;
- let left=Math.max(0,Math.floor((camera.x-W/camera.zoom/2)/step)*step);
- let top=Math.max(0,Math.floor((camera.y-H/camera.zoom/2)/step)*step);
- let right=Math.min(world.w,camera.x+W/camera.zoom/2+step);
- let bottom=Math.min(world.h,camera.y+H/camera.zoom/2+step);
+ const left=Math.max(0,Math.floor((camera.x-W/camera.zoom/2)/step)*step);
+ const top=Math.max(0,Math.floor((camera.y-H/camera.zoom/2)/step)*step);
+ const right=Math.min(world.w,camera.x+W/camera.zoom/2+step);
+ const bottom=Math.min(world.h,camera.y+H/camera.zoom/2+step);
+
  for(let x=left;x<right;x+=step){
   for(let y=top;y<bottom;y+=step){
    let n=Math.sin(x*12.9898+y*78.233)*43758.5453;
    n=n-Math.floor(n);
    ctx.fillStyle=n>.5?"#ffffff08":"#183e1908";
-   ctx.beginPath();ctx.arc(x+n*20,y+n*20,rand(1,2.4),0,Math.PI*2);ctx.fill();
-   ctx.strokeStyle="#d8ed9c18";ctx.lineWidth=1;
-   ctx.beginPath();ctx.moveTo(x+10+n*10,y+20);ctx.lineTo(x+12+n*10,y+15);ctx.stroke();
+   ctx.beginPath();
+   ctx.arc(x+n*20,y+n*20,1+n*1.4,0,Math.PI*2);
+   ctx.fill();
+   ctx.strokeStyle="#d8ed9c18";
+   ctx.lineWidth=1;
+   ctx.beginPath();
+   ctx.moveTo(x+10+n*10,y+20);
+   ctx.lineTo(x+12+n*10,y+15);
+   ctx.stroke();
   }
  }
- // مرز جهان
- ctx.strokeStyle="#d8ed9c55";ctx.lineWidth=5;
+
+ ctx.strokeStyle="#d8ed9c55";
+ ctx.lineWidth=5;
  ctx.strokeRect(0,0,world.w,world.h);
 }
 
 function drawWater(){
  for(const w of waters){
-  ctx.fillStyle="#4aabd0";ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#4aabd0";
+  ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle="#b6edff88";ctx.lineWidth=4;ctx.stroke();
   ctx.strokeStyle="#ffffff55";ctx.lineWidth=2;
-  for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(w.x,w.y,w.r*(.35+i*.16),0,Math.PI*1.4);ctx.stroke()}
+  for(let i=0;i<3;i++){
+   ctx.beginPath();
+   ctx.arc(w.x,w.y,w.r*(.35+i*.16),0,Math.PI*1.4);
+   ctx.stroke();
+  }
  }
 }
+
 function drawTree(t){
- ctx.save();ctx.translate(t.x,t.y);ctx.scale(t.size,t.size);
- ctx.fillStyle="#61482d";ctx.fillRect(-4,0,8,19);
- ctx.fillStyle="#285e32";ctx.beginPath();ctx.arc(0,-5,18,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#3f873e";ctx.beginPath();ctx.arc(-7,-12,10,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#70a94c";ctx.beginPath();ctx.arc(7,-14,8,0,Math.PI*2);ctx.fill();
+ ctx.save();
+ ctx.translate(t.x,t.y);
+ ctx.scale(t.size,t.size);
+
+ if(t.wood<=0){
+  ctx.fillStyle="#795332";
+  ctx.fillRect(-5,-1,10,19);
+  ctx.fillStyle="#a17a4d";
+  ctx.beginPath();ctx.ellipse(0,-1,8,4,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#6a4b30";
+  ctx.beginPath();ctx.arc(0,8,5,0,Math.PI*2);ctx.fill();
+ }else{
+  ctx.fillStyle="#61482d";
+  ctx.fillRect(-4,0,8,19);
+  ctx.fillStyle="#285e32";
+  ctx.beginPath();ctx.arc(0,-5,18,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#3f873e";
+  ctx.beginPath();ctx.arc(-7,-12,10,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#70a94c";
+  ctx.beginPath();ctx.arc(7,-14,8,0,Math.PI*2);ctx.fill();
+ }
  ctx.restore();
 }
+
 function drawHouse(h){
- ctx.save();ctx.translate(h.x,h.y);
- ctx.fillStyle="#c8aa79";ctx.fillRect(-20,-14,40,29);
- ctx.fillStyle="#794a39";ctx.beginPath();ctx.moveTo(-25,-14);ctx.lineTo(0,-34);ctx.lineTo(25,-14);ctx.closePath();ctx.fill();
- ctx.fillStyle="#493328";ctx.fillRect(-5,0,10,15);
+ ctx.save();
+ ctx.translate(h.x,h.y);
+
+ ctx.fillStyle="#00000030";
+ ctx.beginPath();ctx.ellipse(0,12,29,8,0,0,Math.PI*2);ctx.fill();
+
+ ctx.fillStyle="#c8aa79";
+ ctx.fillRect(-20,-14,40,29);
+
+ ctx.fillStyle="#794a39";
+ ctx.beginPath();
+ ctx.moveTo(-25,-14);ctx.lineTo(0,-34);ctx.lineTo(25,-14);
+ ctx.closePath();ctx.fill();
+
+ ctx.fillStyle="#493328";
+ ctx.fillRect(-5,0,10,15);
+
+ ctx.fillStyle="#f5d38a";
+ ctx.fillRect(10,-7,6,7);
+
  ctx.restore();
 }
+
 function drawFood(f){
- ctx.fillStyle="#d84e3e";ctx.beginPath();ctx.arc(f.x,f.y,7,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#d84e3e";
+ ctx.beginPath();ctx.arc(f.x,f.y,7,0,Math.PI*2);ctx.fill();
  ctx.strokeStyle="#f6c18a";ctx.lineWidth=2;ctx.stroke();
- ctx.strokeStyle="#437b35";ctx.beginPath();ctx.moveTo(f.x,f.y-7);ctx.lineTo(f.x+4,f.y-12);ctx.stroke();
+ ctx.strokeStyle="#437b35";
+ ctx.beginPath();ctx.moveTo(f.x,f.y-7);ctx.lineTo(f.x+4,f.y-12);ctx.stroke();
 }
+
 function drawPerson(p){
- ctx.save();ctx.translate(p.x,p.y);
- // سایه
- ctx.fillStyle="#18321b55";ctx.beginPath();ctx.ellipse(1,8,10,5,0,0,Math.PI*2);ctx.fill();
- // فقط سر، بدون بدن و پا
- ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(0,0,p.age<2?5:8,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=p.hair;ctx.beginPath();ctx.arc(0,-2,p.age<2?5:8,Math.PI,Math.PI*2);ctx.fill();
- // جزئیات کوچک صورت
- ctx.fillStyle="#33231e";ctx.beginPath();ctx.arc(-2,1,1,0,Math.PI*2);ctx.arc(2,1,1,0,Math.PI*2);ctx.fill();
+ ctx.save();
+ ctx.translate(p.x,p.y);
+
+ ctx.fillStyle="#18321b55";
+ ctx.beginPath();ctx.ellipse(1,8,10,5,0,0,Math.PI*2);ctx.fill();
+
+ // شخصیت‌ها فقط سر هستند؛ بدون بدن و پا
+ ctx.fillStyle=p.color;
+ ctx.beginPath();
+ ctx.arc(0,0,p.age<2?5:8,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle=p.hair;
+ ctx.beginPath();
+ ctx.arc(0,-2,p.age<2?5:8,Math.PI,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#33231e";
+ ctx.beginPath();
+ ctx.arc(-2,1,1,0,Math.PI*2);
+ ctx.arc(2,1,1,0,Math.PI*2);
+ ctx.fill();
+
  if(p===selected){
   ctx.strokeStyle="#fff6a0";ctx.lineWidth=2;
   ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.stroke();
  }
+
  if(p.partner){
-  ctx.fillStyle="#ffcf70";ctx.font="10px Arial";ctx.textAlign="center";ctx.fillText("♥",0,-14);
+  ctx.fillStyle="#ffcf70";
+  ctx.font="10px Arial";ctx.textAlign="center";
+  ctx.fillText("♥",0,-14);
  }
+
  if(p.age<2){
-  ctx.fillStyle="#fff";ctx.font="9px Arial";ctx.textAlign="center";ctx.fillText("•",0,-12);
+  ctx.fillStyle="#fff";
+  ctx.font="9px Arial";ctx.textAlign="center";
+  ctx.fillText("•",0,-12);
  }
+
  ctx.restore();
 }
+
 function drawAnimal(a){
- ctx.fillStyle="#e6e1d3";ctx.beginPath();ctx.ellipse(a.x,a.y,9,6,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#9c8b70";ctx.beginPath();ctx.arc(a.x+6,a.y-3,4,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#e6e1d3";
+ ctx.beginPath();ctx.ellipse(a.x,a.y,9,6,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#9c8b70";
+ ctx.beginPath();ctx.arc(a.x+6,a.y-3,4,0,Math.PI*2);ctx.fill();
 }
+
 function render(){
  ctx.setTransform(DPR,0,0,DPR,0,0);
  ctx.clearRect(0,0,W,H);
+
  ctx.save();
- ctx.translate(W/2,H/2);ctx.scale(camera.zoom,camera.zoom);ctx.translate(-camera.x,-camera.y);
- drawGrass();drawWater();
- for(const r of rocks){ctx.fillStyle="#888d80";ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#ffffff40";ctx.stroke()}
+ ctx.translate(W/2,H/2);
+ ctx.scale(camera.zoom,camera.zoom);
+ ctx.translate(-camera.x,-camera.y);
+
+ drawGrass();
+ drawWater();
+
+ for(const r of rocks){
+  ctx.fillStyle="#888d80";
+  ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#ffffff40";ctx.stroke();
+ }
+
  for(const t of trees)drawTree(t);
  for(const h of houses)drawHouse(h);
  for(const f of foods)drawFood(f);
  for(const a of animals)drawAnimal(a);
  for(const p of people)drawPerson(p);
- for(const p of particles){ctx.globalAlpha=clamp(p.life,0,1);ctx.fillStyle="#fff3a1";ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill()}
+
+ for(const p of particles){
+  ctx.globalAlpha=clamp(p.life,0,1);
+  ctx.fillStyle="#fff3a1";
+  ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
+ }
  ctx.globalAlpha=1;
+
  if(weather==="rain"){
-  ctx.strokeStyle="#d9efff66";ctx.lineWidth=1.5;
+  ctx.strokeStyle="#d9efff66";
+  ctx.lineWidth=1.5;
   for(let i=0;i<75;i++){
-   let x=((i*137+worldTime*170)%world.w),y=((i*83+worldTime*280)%world.h);
+   const x=((i*137+worldTime*170)%world.w);
+   const y=((i*83+worldTime*280)%world.h);
    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5,y+13);ctx.stroke();
   }
  }
+
  ctx.restore();
+
  if(isNight||weather==="night"){
-  ctx.fillStyle="#101b1666";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#101b1666";
+  ctx.fillRect(0,0,W,H);
  }
  updateStats();
 }
+
 function updateStats(){
- stats.textContent="👥 "+people.length+" انسان  ·  🐾 "+animals.length+" حیوان  ·  "+(isNight||weather==="night"?"شب":"روز")+"  ·  روز "+Math.floor(worldTime/60+1);
+ const wood=people.reduce((sum,p)=>sum+(p.wood||0),0);
+ stats.textContent=
+ "👥 "+people.length+
+ " · 🏠 "+houses.length+
+ " · 🪵 "+wood+
+ " · 🌳 "+trees.length+
+ " · 🐾 "+animals.length+
+ " · "+(isNight||weather==="night"?"شب":"روز");
 }
 
 function setTool(t){
  tool=t;
- document.querySelectorAll("#toolbar button").forEach(b=>b.classList.toggle("active",b.dataset.tool===t));
+ document.querySelectorAll("#toolbar button").forEach(b=>
+  b.classList.toggle("active",b.dataset.tool===t)
+ );
  closePanels();
  toast("ابزار انتخاب شد");
 }
-document.querySelectorAll("#toolbar button").forEach(b=>b.addEventListener("click",()=>setTool(b.dataset.tool)));
+document.querySelectorAll("#toolbar button").forEach(b=>
+ b.addEventListener("click",()=>setTool(b.dataset.tool))
+);
 
 function closePanels(){
  document.getElementById("godPanel").classList.remove("show");
  document.getElementById("personPanel").classList.remove("show");
 }
+
 document.getElementById("godBtn").onclick=()=>{
  const p=document.getElementById("godPanel");
  p.classList.toggle("show");
  document.getElementById("personPanel").classList.remove("show");
 };
+
 document.getElementById("pauseBtn").onclick=()=>{
  paused=!paused;
  document.getElementById("pauseBtn").textContent=paused?"▶ ادامه":"Ⅱ توقف";
 };
+
 document.getElementById("speedBtn").onclick=()=>{
  speed=speed===1?2:speed===2?4:1;
  document.getElementById("speedBtn").textContent="سرعت ×"+speed;
@@ -465,10 +789,16 @@ function setPersonPanel(p){
  document.getElementById("personPanel").classList.add("show");
  document.getElementById("godPanel").classList.remove("show");
  document.getElementById("personName").textContent=p.name;
+
  const partner=people.find(q=>q.id===p.partner);
  const mother=people.find(q=>q.id===p.mother);
  const father=people.find(q=>q.id===p.father);
- const childNames=p.children.map(id=>people.find(q=>q.id===id)?.name).filter(Boolean).join("، ")||"ندارد";
+ const childNames=p.children.map(id=>
+  people.find(q=>q.id===id)?.name
+ ).filter(Boolean).join("، ")||"ندارد";
+
+ const home=houses.find(h=>h.id===p.home);
+
  document.getElementById("personInfo").innerHTML=`
  <p>شناسه: ${p.id}</p>
  <p>جنسیت: ${p.gender==="male"?"مرد":"زن"}</p>
@@ -482,53 +812,95 @@ function setPersonPanel(p){
  <div class="meter"><i style="width:${p.energy}%;background:#83b8e6"></i></div>
  <p>اجتماعی: ${Math.round(p.social)}٪</p>
  <div class="meter"><i style="width:${p.social}%;background:#d58ac4"></i></div>
+ <p>چوب همراه: ${p.wood||0} از ۸</p>
+ <p>خانه: ${home?"خانه شماره "+home.id:"بی‌خانه"}</p>
  <p>همسر: ${partner?partner.name:"ندارد"}</p>
  <p>مادر: ${mother?mother.name:"نامشخص"}</p>
  <p>پدر: ${father?father.name:"نامشخص"}</p>
  <p>فرزندان: ${childNames}</p>`;
 }
 
-let pointer=null,dragging=false,dragStart=null;
+let pointer=null,dragging=false;
+
 canvas.addEventListener("pointerdown",e=>{
  canvas.setPointerCapture(e.pointerId);
- const pos=screenToWorld(e.clientX,e.clientY);
- pointer={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY};
- dragging=false;dragStart=pos;
+ pointer={
+  x:e.clientX,y:e.clientY,
+  lastX:e.clientX,lastY:e.clientY
+ };
+ dragging=false;
 });
+
 canvas.addEventListener("pointermove",e=>{
  if(!pointer)return;
- const dx=e.clientX-pointer.lastX,dy=e.clientY-pointer.lastY;
+
+ const dx=e.clientX-pointer.lastX;
+ const dy=e.clientY-pointer.lastY;
+
  if(Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>7)dragging=true;
+
  if(dragging){
-  camera.x-=dx/camera.zoom;camera.y-=dy/camera.zoom;
+  camera.x-=dx/camera.zoom;
+  camera.y-=dy/camera.zoom;
  }
- pointer.lastX=e.clientX;pointer.lastY=e.clientY;
+
+ pointer.lastX=e.clientX;
+ pointer.lastY=e.clientY;
 });
+
 canvas.addEventListener("pointerup",e=>{
  if(!pointer)return;
- const wasDrag=dragging;pointer=null;
+
+ const wasDrag=dragging;
+ pointer=null;
  if(wasDrag)return;
- const p=screenToWorld(e.clientX,e.clientY);
- if(!inside(p.x,p.y))return;
+
+ const p={
+  x:(e.clientX-W/2)/camera.zoom+camera.x,
+  y:(e.clientY-H/2)/camera.zoom+camera.y
+ };
+
+ if(p.x<0||p.y<0||p.x>world.w||p.y>world.h)return;
+
  if(tool==="select"){
   let found=null,bd=25/camera.zoom;
-  for(const q of people){let d=dist(p,q);if(d<bd){bd=d;found=q}}
+  for(const q of people){
+   const d=dist(p,q);
+   if(d<bd){bd=d;found=q}
+  }
   if(found){setPersonPanel(found);return}
   selected=null;closePanels();return;
  }
- if(tool==="human"){let q=createPerson(p.x,p.y,Math.random()<.5?"male":"female");toast("انسان تازه خلق شد: "+q.name)}
+
+ if(tool==="human"){
+  const q=createPerson(p.x,p.y,Math.random()<.5?"male":"female");
+  toast("انسان تازه خلق شد: "+q.name);
+ }
  if(tool==="animal"){createAnimal(p.x,p.y);toast("حیوان خلق شد")}
  if(tool==="food"){createFood(p.x,p.y);toast("غذا قرار داده شد")}
  if(tool==="tree"){createTree(p.x,p.y);toast("درخت کاشته شد")}
  if(tool==="water"){createWater(p.x,p.y);toast("آب خلق شد")}
  if(tool==="rock"){createRock(p.x,p.y);toast("سنگ خلق شد")}
- if(tool==="house"){createHouse(p.x,p.y,selected?.id||null);toast("خانه ساخته شد")}
+ if(tool==="house"){
+  const h=createHouse(p.x,p.y,selected?.id||null);
+  toast("خانه ساخته شد");
+ }
  if(tool==="erase"){
-  const removeNear=(arr)=>{let i=arr.findIndex(o=>dist(o,p)<35);if(i>=0)arr.splice(i,1)};
-  removeNear(people);removeNear(animals);removeNear(foods);removeNear(trees);removeNear(waters);removeNear(rocks);removeNear(houses);
+  const removeNear=arr=>{
+   const i=arr.findIndex(o=>dist(o,p)<35);
+   if(i>=0)arr.splice(i,1);
+  };
+  removeNear(people);
+  removeNear(animals);
+  removeNear(foods);
+  removeNear(trees);
+  removeNear(waters);
+  removeNear(rocks);
+  removeNear(houses);
   toast("عنصر حذف شد");
  }
 });
+
 canvas.addEventListener("wheel",e=>{
  e.preventDefault();
  camera.zoom=clamp(camera.zoom*(e.deltaY<0?1.12:.89),.45,2.5);
@@ -541,7 +913,10 @@ function changeWeather(w){
  toast("آب‌وهوا تغییر کرد");
 }
 function bless(){
- people.forEach(p=>{p.health=100;p.hunger=Math.min(p.hunger,20)});
+ people.forEach(p=>{
+  p.health=100;
+  p.hunger=Math.min(p.hunger,20);
+ });
  toast("✨ همه موجودات شفا یافتند");
 }
 function feedAll(){
@@ -550,35 +925,94 @@ function feedAll(){
 }
 function blessSelected(){
  if(!selected)return;
- selected.health=100;toast(selected.name+" شفا یافت");
+ selected.health=100;
+ toast(selected.name+" شفا یافت");
 }
 function feedSelected(){
  if(!selected)return;
- selected.hunger=0;toast(selected.name+" غذا دریافت کرد");
+ selected.hunger=0;
+ toast(selected.name+" غذا دریافت کرد");
 }
 function followSelected(){
  if(!selected)return;
- follow=!follow;toast(follow?"دوربین انسان را دنبال می‌کند":"دنبال کردن متوقف شد");
+ follow=!follow;
+ toast(follow?"دوربین انسان را دنبال می‌کند":"دنبال کردن متوقف شد");
 }
+
 function saveWorld(){
- const data={people,animals,foods,trees,waters,rocks,houses,worldTime,nextId,weather,isNight};
- try{localStorage.setItem("littleGodSave",JSON.stringify(data));toast("جهان ذخیره شد")}
- catch(e){toast("ذخیره‌سازی انجام نشد")}
+ const data={
+  people,animals,foods,trees,waters,rocks,houses,
+  worldTime,nextId,weather,isNight
+ };
+ try{
+  localStorage.setItem("littleGodSave",JSON.stringify(data));
+  toast("جهان ذخیره شد");
+ }catch(e){
+  toast("ذخیره‌سازی انجام نشد");
+ }
 }
+
 function loadWorld(){
  try{
   const d=JSON.parse(localStorage.getItem("littleGodSave"));
   if(!d){toast("ذخیره‌ای پیدا نشد");return}
-  people=d.people||[];animals=d.animals||[];foods=d.foods||[];
-  trees=d.trees||[];waters=d.waters||[];rocks=d.rocks||[];houses=d.houses||[];
-  worldTime=d.worldTime||0;nextId=d.nextId||1;
-  weather=d.weather||"sun";isNight=!!d.isNight;
-  selected=null;closePanels();toast("جهان بارگذاری شد");
- }catch(e){toast("فایل ذخیره خراب است")}
+
+  people=d.people||[];
+  animals=d.animals||[];
+  foods=d.foods||[];
+  trees=d.trees||[];
+  waters=d.waters||[];
+  rocks=d.rocks||[];
+  houses=d.houses||[];
+
+  // سازگاری با ذخیره‌های نسخه قدیمی
+  people.forEach(p=>{
+   if(p.wood===undefined)p.wood=0;
+   if(p.home===undefined)p.home=null;
+   if(p.gatherCooldown===undefined)p.gatherCooldown=0;
+   if(p.children===undefined)p.children=[];
+  });
+  trees.forEach(t=>{
+   if(t.wood===undefined)t.wood=8;
+   if(t.maxWood===undefined)t.maxWood=8;
+   if(t.regrow===undefined)t.regrow=0;
+   if(t.worker===undefined)t.worker=null;
+  });
+  houses.forEach(h=>{
+   if(h.residents===undefined)h.residents=[];
+  });
+
+  worldTime=d.worldTime||0;
+  nextId=d.nextId||1;
+  weather=d.weather||"sun";
+  isNight=!!d.isNight;
+
+  selected=null;
+  closePanels();
+  toast("جهان بارگذاری شد");
+ }catch(e){
+  toast("فایل ذخیره خراب است");
+ }
 }
+
 function resetWorld(){
- if(confirm("تمام جهان فعلی پاک شود و از ابتدا شروع کنیم؟"))initWorld();
+ if(confirm("تمام جهان فعلی پاک شود و از ابتدا شروع کنیم؟")){
+  initWorld();
+ }
 }
+
+function initWorld(){
+ people=[];animals=[];foods=[];trees=[];waters=[];rocks=[];houses=[];
+ particles=[];selected=null;worldTime=0;nextId=1;
+ createPerson(world.w/2-45,world.h/2,"male");
+ createPerson(world.w/2+45,world.h/2,"female");
+ camera.x=world.w/2;
+ camera.y=world.h/2;
+ camera.zoom=1;
+ closePanels();
+ toast("جهان تازه متولد شد");
+}
+
 window.setTool=setTool;
 window.closePanels=closePanels;
 window.changeWeather=changeWeather;
@@ -591,6 +1025,14 @@ window.saveWorld=saveWorld;
 window.loadWorld=loadWorld;
 window.resetWorld=resetWorld;
 
+function saveSilent(){
+ const data={
+  people,animals,foods,trees,waters,rocks,houses,
+  worldTime,nextId,weather,isNight
+ };
+ localStorage.setItem("littleGodSave",JSON.stringify(data));
+}
+
 function loop(t){
  const dt=Math.min(.05,(t-lastTime)/1000||0);
  lastTime=t;
@@ -600,12 +1042,10 @@ function loop(t){
 }
 requestAnimationFrame(loop);
 
-// ذخیره خودکار دوره‌ای
-setInterval(()=>{try{saveSilent()}catch(e){}},20000);
-function saveSilent(){
- const data={people,animals,foods,trees,waters,rocks,houses,worldTime,nextId,weather,isNight};
- localStorage.setItem("littleGodSave",JSON.stringify(data));
-}
+setInterval(()=>{
+ try{saveSilent()}catch(e){}
+},20000);
+
 })();
 </script>
 </body>
